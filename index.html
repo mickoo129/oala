@@ -85,7 +85,7 @@ h3.block{font-size:21px;margin:44px 0 14px}
 .pcard:nth-child(3n){border-right:0}
 .pcard:nth-last-child(-n+3){border-bottom:0}
 .pcard:hover{background:var(--panel);text-decoration:none}
-.pcard .stage{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.06em}
+.pcard .stage{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.06em}
 .pcard h3{font-size:18px;margin-top:6px}
 .pcard p{margin:6px 0 12px;color:var(--muted);font-size:15px;line-height:1.55}
 .pcard .go{font-size:14px;color:var(--accent);font-weight:500}
@@ -122,7 +122,7 @@ th,td{padding:13px 16px;text-align:right;border-bottom:1px solid var(--line);whi
 th:first-child,td:first-child{text-align:left}
 thead th{font-weight:600;font-size:13px;color:var(--muted);background:var(--panel);letter-spacing:.02em}
 tbody tr:last-child td{border-bottom:0}
-td small,th small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+td small,th small{display:block;color:var(--muted);font-size:13px;font-weight:400}
 .tnote{font-size:14px;color:var(--muted);margin-top:12px;line-height:1.6}
 /* text table */
 table.txt td,table.txt th{white-space:normal;text-align:left;line-height:1.55}
@@ -130,10 +130,10 @@ table.txt td:first-child{font-weight:600;color:var(--ink);width:22%;min-width:12
 table.txt td{color:var(--ink2);font-size:15px}
 table.txt th{width:39%}
 table.txt th:first-child{width:22%}
-.pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent);margin-right:4px;white-space:nowrap}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent);margin-right:4px;white-space:nowrap}
 
 /* tags / notes */
-.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:6px;border:1px solid var(--line2);color:var(--ink2);letter-spacing:.02em}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 9px;border-radius:6px;border:1px solid var(--line2);color:var(--ink2);letter-spacing:.02em}
 .tag.acc{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
 .note{border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 12px 12px 0;padding:16px 20px;color:var(--ink2)}
 .note.alert{border-color:var(--alert);background:var(--alert-soft)}
@@ -206,7 +206,7 @@ summary:after{content:"";position:absolute;right:4px;top:24px;width:8px;height:8
 details[open] summary:after{transform:rotate(-135deg);top:28px}
 details .ans{padding:0 0 20px;color:var(--ink2)}
 details .ans p{margin:0 0 8px}
-.ftag{font-size:12px;font-weight:600;color:var(--accent);margin-right:10px;vertical-align:1px}
+.ftag{font-size:13px;font-weight:600;color:var(--accent);margin-right:10px;vertical-align:1px}
 
 /* tips */
 .tip{padding:16px 0;border-top:1px solid var(--line)}
@@ -383,7 +383,7 @@ mark{background:linear-gradient(transparent 52%,#ffe17a 52%);color:inherit;paddi
   table.txt tr:last-child{border-bottom:0}
   table.txt td{border:0;padding:4px 0}
   table.txt td:first-child{font-size:16px;padding-bottom:6px}
-  table.txt td[data-label]:before{content:attr(data-label);display:block;font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.04em;margin-top:4px}
+  table.txt td[data-label]:before{content:attr(data-label);display:block;font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.04em;margin-top:4px}
   .contact>div{border-left:0}
   .stat .v{font-size:27px}
   .card{padding:20px}
@@ -643,8 +643,10 @@ footer .mk-ecard{margin-top:28px}
 /* 選中：白色膠囊、字用該分類文字色，色點保留分類色 */
 .mk-tab.on,.mk-tab.active,.mk-tab[aria-selected="true"],.mk-tab[aria-pressed="true"],.mk-tab[aria-current="page"]{background:#fff;color:var(--c-ink);font-weight:700}
 .mk-tab.on::before,.mk-tab.active::before,.mk-tab[aria-selected="true"]::before,.mk-tab[aria-pressed="true"]::before,.mk-tab[aria-current="page"]::before{box-shadow:none}
-/* 平板同手機（≤1023px）：分頁掣落第二行，一行過左右捲 */
-@media (max-width:1023px){.mk-header .mk-bar,.mk-header.mk-bar{flex-wrap:wrap;height:auto;min-height:0;align-content:flex-start;row-gap:8px;column-gap:10px;padding-top:10px;padding-bottom:8px}.mk-bar>.mk-title{flex:1}.mk-header .mk-bar>.mk-tabs,.mk-header.mk-bar>.mk-tabs{order:3;flex:none;width:100%;margin:0}}
+/* 觸控裝置（手機、平板）：分頁掣最少 40px 高，長者唔易撳錯 */
+@media (pointer:coarse){.mk-tab{min-height:40px;padding:8px 12px}}
+/* 平板（包括 iPad 橫向 1024px）同手機（≤1279px）：分頁掣落第二行，一行過左右捲 */
+@media (max-width:1279px){.mk-header .mk-bar,.mk-header.mk-bar{flex-wrap:wrap;height:auto;min-height:0;align-content:flex-start;row-gap:8px;column-gap:10px;padding-top:10px;padding-bottom:8px}.mk-bar>.mk-title{flex:1}.mk-header .mk-bar>.mk-tabs,.mk-header.mk-bar>.mk-tabs{order:3;flex:none;width:100%;margin:0}}
 .mk-actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
 /* 分享呢個方案（同列印按鈕一樣樣式） */
 .mk-share-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--mk-brand);background:var(--mk-surface);color:var(--mk-brand-ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
@@ -659,7 +661,7 @@ footer .mk-ecard{margin-top:28px}
 @media (max-width:480px){.mk-long{display:none}.mk-print-btn,.mk-share-btn{padding:0 10px}}
 /* ===== MKPA 統一標準 完 ===== */
 /* 平板同手機：導覽落第二行（跟 MKPA 標準頁頭） */
-@media (max-width:1023px){.bar .brand{flex:1;min-width:0}}
+@media (max-width:1279px){.bar .brand{flex:1;min-width:0}}
 /* ===== 章節顏色（長篇指南＝第三級）：每個章節按 1→8 次序一隻色，只用喺章節編號標籤、導覽色點同選中導覽掣；
    章節底色唔用分類色，用白色同淺灰白交替分隔 ===== */
 .c0{--c:var(--mk-brand);--c-ink:var(--mk-brand-ink);--c-soft:var(--mk-brand-soft)}
@@ -685,7 +687,7 @@ section.ph .sec-no{background:var(--c-ink);color:#fff}
 .phases div:first-child{border-color:var(--mk-cat-1);color:var(--mk-cat-1-ink)} .phases div:nth-child(2){border-color:var(--mk-cat-2);color:var(--mk-cat-2-ink)} .phases div:last-child{border-color:var(--mk-cat-3);color:var(--mk-cat-3-ink)}
 .tag.c-green{background:var(--mk-cat-1-soft);color:var(--mk-cat-1-ink)} .tag.c-blue{background:var(--mk-cat-2-soft);color:var(--mk-cat-2-ink)} .tag.c-purple{background:var(--mk-cat-3-soft);color:var(--mk-cat-3-ink)}
 .hd-a{background:var(--mk-cat-1)} .hd-b{background:var(--mk-cat-2)}
-.rt-row:nth-child(1){--rc:var(--mk-cat-1)} .rt-row:nth-child(2){--rc:var(--mk-cat-2)} .rt-row:nth-child(3){--rc:var(--mk-cat-3)} .rt-row:nth-child(4){--rc:var(--mk-cat-4)}
+.rt-row:nth-child(1){--rc:var(--mk-cat-1)} .rt-row:nth-child(2){--rc:var(--mk-cat-2)} .rt-row:nth-child(3){--rc:var(--mk-cat-3)} .rt-row:nth-child(4){--rc:var(--mk-cat-4)} .rt-row:nth-child(5){--rc:var(--mk-cat-5)}
 .contact>div:nth-child(1){--cc:var(--mk-cat-1)} .contact>div:nth-child(2){--cc:var(--mk-cat-2)} .contact>div:nth-child(3){--cc:var(--mk-cat-3)}
 .lim{--lc:var(--mk-cat-2)} .lim.b{--lc:var(--mk-cat-3)}
 .ftag{background:var(--mk-cat-1-soft);color:var(--mk-cat-1-ink)} .ftag.f2{background:var(--mk-cat-2-soft);color:var(--mk-cat-2-ink)} .ftag.f3{background:var(--mk-cat-3-soft);color:var(--mk-cat-3-ink)}
@@ -703,7 +705,7 @@ section.ph .sec-no{background:var(--c-ink);color:#fff}
   radial-gradient(800px 360px at 0% 110%,color-mix(in srgb,var(--mk-deep) 8%,transparent),transparent 60%),linear-gradient(180deg,var(--mk-brand-soft),var(--mk-bg))}
 /* ===== 用家測試後微調（2026 年 11 月）===== */
 .nb{display:inline-block}
-.hero .lead,.sec-head p{text-wrap:pretty}
+.hero .lead{text-wrap:balance} .sec-head p{text-wrap:pretty}
 table.cmp th,table.cmp td{text-align:center}
 table.cmp th:first-child,table.cmp td:first-child{text-align:left}
 .res-next{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:15px;color:var(--ink2)}
@@ -718,6 +720,25 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
   table.cmp td .cv{text-align:right}
   table.cmp td small{display:block}
   table.cmp td[colspan]{justify-content:flex-start}
+}
+/* ===== 試用後修正（2026 年 12 月）===== */
+.res-in h5{margin:14px 0 6px;font-size:10pt;color:var(--mk-deep)}
+.res-in dl{display:grid;grid-template-columns:1fr 1fr;gap:2px 24px;margin:0}
+.res-in dl>div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:3px 0;font-size:9.5pt}
+.res-in dt{color:var(--muted)} .res-in dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+@media print{
+  body.print-calc-only main>*:not(#tools){display:none!important}
+  body.print-calc-only #tools{break-before:auto!important;padding-top:0!important}
+  body.print-calc-only footer .src{display:none!important}
+  .res-in{break-inside:avoid}
+  body.print-calc-only .res-body{display:grid;grid-template-columns:1.35fr 1fr;gap:0 22px;align-items:start}
+  body.print-calc-only .res-in h5{margin-top:6px}
+  body.print-calc-only .res-in dl{grid-template-columns:1fr}
+  body.print-calc-only #tools .sec-head p{display:none}
+  body.print-calc-only #c_res .res-row{padding-top:5px;padding-bottom:5px}
+  body.print-calc-only #c_res .res-amt{margin:8px 0 4px;padding:10px 14px}
+  body.print-calc-only #c_res{padding:14px 18px}
+  body.print-calc-only footer{padding-top:10px!important;margin-top:8px!important}
 }
 </style>
 </head>
@@ -851,7 +872,7 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
       <span class="tag c-green">住在香港</span>
       <h3 style="margin-top:10px">長者生活津貼</h3>
       <p>一般申請，由居住地區的社會保障辦事處處理。</p>
-      <p class="sub">領取期間每個「付款年度」須在港住最少 60 日。</p>
+      <p class="sub">領取期間每個「付款年度」（由開始符合資格當日起計的每 12 個月）須在港住最少 60 日。</p>
     </div>
     <div class="card top tc-2">
       <span class="tag c-blue">移居廣東</span>
@@ -963,8 +984,9 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
   <div class="sec-head"><div class="sec-no">05 審查</div><div><h2>獲批之後的定期審查</h2><p>社署由 2019 年起覆檢所有長生津個案，並持續與其他部門核對資料。</p></div></div>
   <div class="rt">
     <div class="rt-row"><div class="when">持續進行<small>資料核對</small></div><div class="what"><h4>與政府部門及機構核對</h4><p>包括入境處、懲教署、土地註冊處、公司註冊處、醫管局、運輸署及香港年金公司等，亦可向銀行查詢。出入境紀錄會自動核對。</p></div></div>
-    <div class="rt-row"><div class="when">每六年一次<small>郵遞覆檢</small></div><div class="what"><h4>填表寄回即可</h4><p>收到覆檢通知書及表格後，填報本人及配偶的入息及資產，簽署後於<mark>通知書日期起一個月內</mark>用回郵信封寄回。社署有需要時會再要求證明文件。</p></div></div>
-    <div class="rt-row"><div class="when">每六年一次<small>全面覆檢</small></div><div class="what"><h4>按約見時間會面</h4><p>帶同填妥的覆檢表及所有入息、資產證明正本到社會保障辦事處；體弱或行動不便可安排家訪。</p></div></div>
+    <div class="rt-row"><div class="when">每六年一次<small>定期覆檢</small></div><div class="what"><h4>社署寄信通知用哪種方式</h4><p>每個個案大約每六年覆檢一次。社署會寄出覆檢通知書，列明用以下其中<b>一種</b>方式：郵遞覆檢或全面覆檢。</p></div></div>
+    <div class="rt-row"><div class="when">方式一<small>郵遞覆檢</small></div><div class="what"><h4>填表寄回即可</h4><p>收到覆檢通知書及表格後，填報本人及配偶的入息及資產，簽署後於<mark>通知書日期起一個月內</mark>用回郵信封寄回。社署有需要時會再要求證明文件。</p></div></div>
+    <div class="rt-row"><div class="when">方式二<small>全面覆檢（面見）</small></div><div class="what"><h4>按約見時間會面</h4><p>帶同填妥的覆檢表及所有入息、資產證明正本到社會保障辦事處；體弱或行動不便可安排家訪。</p></div></div>
     <div class="rt-row"><div class="when">隨時<small>個別跟進</small></div><div class="what"><h4>家訪或郵遞查詢</h4><p>社署可按需要抽查，受助人須全面合作。</p></div></div>
   </div>
   <h3 class="block">覆檢結果</h3>
@@ -997,15 +1019,15 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
       <div class="field"><label for="i_r">淨租金、年金及其他（$）</label><input id="i_r" type="number" inputmode="numeric" min="0" placeholder="沒有可留空"><div class="hint">租金扣差餉地租；年金按月攤分</div></div>
       <div class="field" style="grid-column:1/-1"><div class="sum-box"><span>每月入息合計</span><b id="s_inc">$0</b></div></div>
 
-      <div class="fgroup"><h4>資產</h4><p class="hint" id="h_ast">本人名下資產。豁免：自住物業及車位、保險現金價值、已繳年金保費、首飾。</p></div>
+      <div class="fgroup"><h4>資產</h4><p class="hint" id="h_ast">本人名下資產。豁免：自住物業及車位、已繳年金保費、首飾。保單：有人壽、醫療、危疾等保障的毋須填寫；不涉及保險成份的，現金價值填入「其他」。</p></div>
       <div class="field"><label for="a_c">現金及銀行存款（$）</label><input id="a_c" type="number" inputmode="numeric" min="0" placeholder="沒有可留空"><div class="hint">港幣、外幣、定期都計</div></div>
       <div class="field"><label for="a_i">股票、基金、債券、黃金（$）</label><input id="a_i" type="number" inputmode="numeric" min="0" placeholder="沒有可留空"></div>
       <div class="field"><label for="a_p">非自住物業及車位（$）</label><input id="a_p" type="number" inputmode="numeric" min="0" placeholder="沒有可留空"><div class="hint">包括內地祖屋，按市值</div></div>
       <div class="field"><label for="a_m">可提取的強積金（$）</label><input id="a_m" type="number" inputmode="numeric" min="0" placeholder="沒有可留空"><div class="hint" id="h_mpf">本人可提取的權益；配偶未滿 65 歲的毋須計</div></div>
-      <div class="field"><label for="a_o">其他（$）</label><input id="a_o" type="number" inputmode="numeric" min="0" placeholder="沒有可留空"><div class="hint">生意權益、借出未收回款項等</div></div>
+      <div class="field"><label for="a_o">其他（$）</label><input id="a_o" type="number" inputmode="numeric" min="0" placeholder="沒有可留空"><div class="hint">生意權益、借出未收回款項、沒有保險成份的保單等</div></div>
       <div class="field"><div class="sum-box" style="margin-top:27px"><span>資產合計</span><b id="s_ast">$0</b></div></div>
     </div>
-    <div class="calc-actions"><button class="btn" id="c_go">評估</button><button class="btn ghost" id="c_reset" type="button">清除</button></div>
+    <div class="calc-actions"><button class="btn" id="c_go">評估</button><button class="btn ghost" id="c_reset" type="button">清除</button><button class="btn ghost" id="c_print" type="button" hidden>只印計算結果</button></div>
     <div class="result" id="c_res"></div>
   </div>
   <div class="note mk-no-print" style="margin-top:16px"><p><span class="nt">正住公屋，或打算申請公屋？</span>長生津與公屋的入息及資產計法不同。可用「長者公屋＋長生津計算機」一次過查看兩邊資格及相差多少。 <a href="https://elderly-housing-calc.netlify.app/" target="_blank" rel="noopener"><b>開啟計算機 ↗</b></a></p></div>
@@ -1048,7 +1070,7 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
   <details><summary><span class="ftag f3">離港</span>住公屋的長者搬去廣東，要注意甚麼？</summary><div class="ans"><p>申請廣東或福建計劃，須在離港前交還公屋單位或刪除戶籍。</p></div></details>
   <details><summary><span class="ftag f4">審查</span>收到覆檢通知書要怎樣做？</summary><div class="ans"><p>郵遞覆檢：填妥覆檢表（本人及配偶的入息資產），簽署後於通知書日期起一個月內寄回。全面覆檢：按約見時間帶齊表格及證明文件正本到社會保障辦事處。逾期未交，社署可考慮暫停發放。</p></div></details>
   <details><summary><span class="ftag f4">審查</span>超出限額被停發，之後可以再申請嗎？</summary><div class="ans"><p>可以。日後入息及資產回落至限額內，可重新申請。年滿 70 歲期間可先領生果金。</p></div></details>
-  <details><summary><span class="ftag f5">其他</span>有沒有「雙糧」？</summary><div class="ans"><p>是否發放額外一個月津貼，由每年財政預算案決定，並非每年必有。2026/27 年度預算案有此安排，<mark>2026 年 5 月 22 日起</mark>自動發放，毋須申請。</p></div></details>
+  <details><summary><span class="ftag f5">其他</span>有沒有「雙糧」？</summary><div class="ans"><p>是否發放額外一個月津貼，由每年財政預算案決定，並非每年必有。2026/27 年度預算案有此安排，已於 <mark>2026 年 5 月 22 日起</mark>自動發放，毋須申請。2027 年會否再有，要待 2027 年 2 月的財政預算案公布。</p></div></details>
   <details><summary><span class="ftag f5">其他</span>正領綜援，應該轉長生津嗎？</summary><div class="ans"><p>綜援與長生津不能同時領取。綜援按個人需要計算，可包括租金、特別津貼等，對沒有其他資源的長者往往較多；長生津資產限額較寬鬆、手續較簡單。建議向社署職員查詢兩者的實際差額才決定。</p></div></details>
   </div>
 </section>
@@ -1125,7 +1147,7 @@ function syncForm() {
   $("#f_sp").style.display = m ? "" : "none";
   $("#h_mpf").textContent = m ? "兩人可提取的權益；配偶未滿 65 歲的毋須計" : "本人已滿 65 歲可提取的權益";
   $("#h_inc").textContent = m ? "你與配偶合計的每月收入。不計子女家用、樓按每月款項。" : "本人每月收入。不計子女家用、樓按每月款項。";
-  $("#h_ast").textContent = (m ? "你與配偶合計的資產。" : "本人名下資產。") + "豁免：自住物業及車位、保險現金價值、已繳年金保費、首飾。";
+  $("#h_ast").textContent = (m ? "你與配偶合計的資產。" : "本人名下資產。") + "豁免：自住物業及車位、已繳年金保費、首飾。保單：有人壽、醫療、危疾等保障的毋須填寫；不涉及保險成份的，現金價值填入「其他」。";
   $("#s_inc").textContent = f(INC.reduce((a, id) => a + v(id), 0));
   $("#s_ast").textContent = f(AST.reduce((a, id) => a + v(id), 0));
 }
@@ -1198,7 +1220,7 @@ function evaluate(scroll) {
     else notes.push(`70 歲起可申請毋須資產審查的生果金（現時每月 ${f(OAA)}）。入息資產日後回落至限額內，可隨時再申請長生津。`);
     if (!astOk) notes.push("保險現金價值、已繳年金保費、自住物業及車位不計入資產，請檢查有沒有把豁免項目計入。");
   }
-  if (married) notes.push("夫婦合併計算：合計超標兩人都不能領；配偶未滿 65 歲仍須申報，其強積金權益及強制性供款可豁免。");
+  if (married) notes.push(sp !== null && sp >= 65 ? "夫婦合併計算：合計超標兩人都不能領取。" : "夫婦合併計算：合計超標兩人都不能領取；配偶未滿 65 歲仍須申報，其強積金權益及強制性供款可豁免。");
   if (married && sp === null) notes.push("填寫配偶年齡，可看到夫婦合計可領取的金額。");
   if (now === "oaa") notes.push("正領生果金：不能同時領取，符合資格可申請轉為長生津（每月多 " + f(RATE - OAA) + "）。");
   if (now === "da") notes.push("正領傷殘津貼：不能同時領取兩者，轉換前宜向社署了解哪項較適合。");
@@ -1214,13 +1236,35 @@ function evaluate(scroll) {
 
   res.className = "result show " + cls;
   res.innerHTML = `<div class="res-top"><h4>${title}</h4><span class="res-sub">${sub}</span></div>` + amtHtml
-    + `<div class="res-rows">${rows.map(r => `<div class="res-row"><div class="lb">${r[0]}</div><div class="vl">${r[1]}</div></div>`).join("")}</div>`
+    + `<div class="res-body"><div class="res-rows">${rows.map(r => `<div class="res-row"><div class="lb">${r[0]}</div><div class="vl">${r[1]}</div></div>`).join("")}</div>${inputSummary()}</div>`
     + `<ul class="res-notes">${notes.map(x => `<li>${x}</li>`).join("")}</ul>`
     + `<p class="res-next"><b>下一步：</b>${next}</p>`;
+  $("#c_print").hidden = false;
   $("#tools").classList.remove("no-result");
   history.replaceState(null, "", "#" + encodeState());
   if (scroll) res.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
+
+/* 列印用：列出填咗嘅資料，等屋企人睇得明個結果點計出嚟 */
+function inputSummary() {
+  const sel = id => $(id).options[$(id).selectedIndex].text;
+  const rows = [["申請人年齡", $("#c_age").value + " 歲"], ["婚姻狀況", sel("#c_mar")]];
+  if ($("#c_mar").value === "1" && $("#c_sp").value) rows.push(["配偶或伴侶年齡", $("#c_sp").value + " 歲"]);
+  rows.push(["打算居住在", sel("#c_loc")], ["現時領取", sel("#c_now")],
+    ["居港滿 7 年", $("#c_7").checked ? "是" : "否"], ["過去一年離港不超過 90 日", $("#c_1").checked ? "是" : "否"]);
+  [["#i_w", "工作收入（每月）"], ["#i_p", "長俸、退休金（每月）"], ["#i_r", "淨租金、年金及其他（每月）"],
+   ["#a_c", "現金及銀行存款"], ["#a_i", "股票、基金、債券、黃金"], ["#a_p", "非自住物業及車位"], ["#a_m", "可提取的強積金"], ["#a_o", "其他資產"]]
+    .forEach(([id, lb]) => { if (v(id) > 0) rows.push([lb, f(v(id))]); });
+  return `<div class="print-only res-in"><h5>填寫的資料</h5><dl>${rows.map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl></div>`;
+}
+
+/* 只印計算結果：其他章節列印時收起 */
+$("#c_print").addEventListener("click", () => {
+  if (window.mkPrintBlocked && window.mkPrintBlocked()) { window.mkPrintHelp(); return; }
+  document.body.classList.add("print-calc-only");
+  window.print();
+});
+addEventListener("afterprint", () => document.body.classList.remove("print-calc-only"));
 
 /* 分享：設定放喺網址 # 後面（唔包括姓名） */
 function encodeState() {
@@ -1261,7 +1305,7 @@ $("#c_reset").addEventListener("click", () => {
   document.querySelectorAll("#tools input[type=number]").forEach(i => i.value = "");
   $("#c_mar").value = "0"; $("#c_loc").value = "hk"; $("#c_now").value = "none";
   ["#c_7", "#c_1"].forEach(id => { $(id).checked = true; $(id).closest(".chk").classList.add("on"); });
-  $("#c_res").className = "result"; $("#c_res").innerHTML = ""; $("#tools").classList.add("no-result");
+  $("#c_res").className = "result"; $("#c_res").innerHTML = ""; $("#tools").classList.add("no-result"); $("#c_print").hidden = true;
   history.replaceState(null, "", location.pathname + location.search);
   syncForm();
 });
