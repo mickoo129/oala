@@ -740,6 +740,31 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
   body.print-calc-only #c_res{padding:14px 18px}
   body.print-calc-only footer{padding-top:10px!important;margin-top:8px!important}
 }
+.counts .cnt{display:flex;flex-direction:column;gap:0;padding-bottom:0;overflow:hidden}
+.cnt-h{font-size:22px;margin:0 0 14px}
+.cnt-h small{font-size:15px;font-weight:500;color:var(--muted);margin-left:8px}
+.cnt-k{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700;margin:0 0 8px}
+.cnt-i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:14px;font-weight:900;flex:none}
+.cnt-yes .cnt-i{background:var(--mk-ink);color:#fff}
+.cnt-no .cnt-i{background:#fff;color:var(--mk-brand-ink);border:2px solid var(--mk-brand)}
+.cnt-of{display:none}
+.cnt-yes{padding-bottom:16px}
+.cnt-no{margin:0 -28px;padding:16px 28px 20px;background:var(--mk-brand-soft);border-top:1px solid var(--mk-brand-line, #CDEBDA);flex:1}
+.cnt-note{margin:8px 0 0;font-size:14px;color:var(--muted)}
+@media (max-width:680px){
+  .cnt-of{display:inline;font-weight:500;color:var(--muted);font-size:15px}
+  .cnt-of:before{content:"・"}
+  .cnt-no{margin:0 -20px;padding:14px 20px 18px}
+}
+@media print{
+  .counts .cnt{break-inside:avoid}
+  .cnt-h{font-size:14pt;margin-bottom:8px}
+  .cnt-k{font-size:11pt;margin-bottom:4px}
+  .cnt-yes{padding-bottom:8px}
+  .cnt-no{padding-top:8px;padding-bottom:10px}
+  .counts .cnt{padding-bottom:0!important}
+  .cnt-note{font-size:9pt}
+}
 </style>
 </head>
 <body>
@@ -839,27 +864,42 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
   </div>
 
   <h3 class="block" id="counts">甚麼要計、甚麼不計</h3>
-  <div class="grid2">
-    <div class="card top tc-1">
-      <h3>計入入息（每月）</h3>
-      <ul class="dots">
-        <li>工資、薪金、佣金、花紅（包括兼職、自僱、執紙皮等收入）</li>
-        <li>長俸、退休金、長期服務金</li>
-        <li>淨租金收入（扣除差餉及地租）</li>
-        <li>年金計劃的固定派發（包括香港年金計劃）；按季、半年或每年派發的，平均攤分到每月</li>
-      </ul>
-      <p class="sub" style="margin-top:12px"><b>不計：</b>子女親友給的家用或零用錢；安老按揭（樓按）及保單逆按每月領取的款項。但這些錢儲起來的部分會變成資產。</p>
+  <div class="grid2 counts">
+    <div class="card top tc-1 cnt">
+      <h3 class="cnt-h">入息<small>每月</small></h3>
+      <div class="cnt-yes"><div class="cnt-k"><span class="cnt-i">✓</span>要計<span class="cnt-of">入息</span></div>
+        <ul class="dots">
+          <li>工資、薪金、佣金、花紅（包括兼職、自僱、執紙皮等收入）</li>
+          <li>長俸、退休金、長期服務金</li>
+          <li>淨租金收入（扣除差餉及地租）</li>
+          <li>年金計劃的固定派發（包括香港年金計劃）；按季、半年或每年派發的，平均攤分到每月</li>
+        </ul></div>
+      <div class="cnt-no"><div class="cnt-k"><span class="cnt-i">✕</span>不計<span class="cnt-of">入息</span></div>
+        <ul class="dots">
+          <li>子女、親友給的家用或零用錢</li>
+          <li>安老按揭（樓按）及保單逆按揭每月領取的款項</li>
+        </ul>
+        <p class="cnt-note">這些錢儲起來的部分，會變成資產。</p></div>
     </div>
-    <div class="card top tc-2">
-      <h3>計入資產</h3>
-      <ul class="dots">
-        <li>現金（包括放在家中或保險箱的）、銀行存款，港幣、外幣都計</li>
-        <li>股票、債券、基金等投資，以及金條、金幣</li>
-        <li>非自住的物業、土地及車位（香港、澳門、內地或海外都計，包括鄉下祖屋）</li>
-        <li>公司或生意的權益；的士、小巴等營業車輛及牌照</li>
-        <li>可提取的強積金等退休權益（以最近周年結算計）</li>
-      </ul>
-      <p class="sub" style="margin-top:12px"><b>豁免：</b>一個香港自住物業及自用車位、自用的未來骨灰龕位、<mark>保險計劃的現金價值</mark>（包括留在保單內的紅利或利息；保單須有人壽、醫療、危疾等保險成份）、已繳的年金保費、首飾及金牙。</p>
+    <div class="card top tc-2 cnt">
+      <h3 class="cnt-h">資產</h3>
+      <div class="cnt-yes"><div class="cnt-k"><span class="cnt-i">✓</span>要計<span class="cnt-of">資產</span></div>
+        <ul class="dots">
+          <li>現金（包括放在家中或保險箱的）、銀行存款，港幣、外幣都計</li>
+          <li>股票、債券、基金等投資，以及金條、金幣</li>
+          <li>非自住的物業、土地及車位（香港、澳門、內地或海外都計，包括鄉下祖屋）</li>
+          <li>公司或生意的權益；的士、小巴等營業車輛及牌照</li>
+          <li>可提取的強積金等退休權益（以最近周年結算計）</li>
+          <li>沒有人壽、醫療、危疾等保險成份的保單</li>
+        </ul></div>
+      <div class="cnt-no"><div class="cnt-k"><span class="cnt-i">✕</span>不計（豁免）<span class="cnt-of">資產</span></div>
+        <ul class="dots">
+          <li>一個香港自住物業及自用車位</li>
+          <li><mark>保險計劃的現金價值</mark>，包括留在保單內的紅利或利息（保單須有人壽、醫療、危疾等保險成份）</li>
+          <li>已繳的年金保費</li>
+          <li>自用的未來骨灰龕位</li>
+          <li>首飾及金牙</li>
+        </ul></div>
     </div>
   </div>
 </section>
@@ -1019,7 +1059,7 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
       <div class="field"><label for="i_r">淨租金、年金及其他（$）</label><input id="i_r" type="number" inputmode="numeric" min="0" placeholder="沒有可留空"><div class="hint">租金扣差餉地租；年金按月攤分</div></div>
       <div class="field" style="grid-column:1/-1"><div class="sum-box"><span>每月入息合計</span><b id="s_inc">$0</b></div></div>
 
-      <div class="fgroup"><h4>資產</h4><p class="hint" id="h_ast">本人名下資產。豁免：自住物業及車位、已繳年金保費、首飾。保單：有人壽、醫療、危疾等保障的毋須填寫；不涉及保險成份的，現金價值填入「其他」。</p></div>
+      <div class="fgroup"><h4>資產</h4><p class="hint" id="h_ast">本人名下資產。不計（毋須填寫）：自住物業及車位、已繳年金保費、首飾，以及有人壽、醫療、危疾等保障的保單。沒有保險成份的保單，現金價值填入「其他」。</p></div>
       <div class="field"><label for="a_c">現金及銀行存款（$）</label><input id="a_c" type="number" inputmode="numeric" min="0" placeholder="沒有可留空"><div class="hint">港幣、外幣、定期都計</div></div>
       <div class="field"><label for="a_i">股票、基金、債券、黃金（$）</label><input id="a_i" type="number" inputmode="numeric" min="0" placeholder="沒有可留空"></div>
       <div class="field"><label for="a_p">非自住物業及車位（$）</label><input id="a_p" type="number" inputmode="numeric" min="0" placeholder="沒有可留空"><div class="hint">包括內地祖屋，按市值</div></div>
@@ -1147,7 +1187,7 @@ function syncForm() {
   $("#f_sp").style.display = m ? "" : "none";
   $("#h_mpf").textContent = m ? "兩人可提取的權益；配偶未滿 65 歲的毋須計" : "本人已滿 65 歲可提取的權益";
   $("#h_inc").textContent = m ? "你與配偶合計的每月收入。不計子女家用、樓按每月款項。" : "本人每月收入。不計子女家用、樓按每月款項。";
-  $("#h_ast").textContent = (m ? "你與配偶合計的資產。" : "本人名下資產。") + "豁免：自住物業及車位、已繳年金保費、首飾。保單：有人壽、醫療、危疾等保障的毋須填寫；不涉及保險成份的，現金價值填入「其他」。";
+  $("#h_ast").textContent = (m ? "你與配偶合計的資產。" : "本人名下資產。") + "不計（毋須填寫）：自住物業及車位、已繳年金保費、首飾，以及有人壽、醫療、危疾等保障的保單。沒有保險成份的保單，現金價值填入「其他」。";
   $("#s_inc").textContent = f(INC.reduce((a, id) => a + v(id), 0));
   $("#s_ast").textContent = f(AST.reduce((a, id) => a + v(id), 0));
 }
