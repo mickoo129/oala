@@ -328,7 +328,7 @@ footer .mk-copy{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,2
 .brand .logo{width:24px;height:24px;flex:none;display:block}
 /* emphasis */
 .key{color:var(--alert);font-weight:600}
-mark{background:linear-gradient(transparent 52%,#ffe17a 52%);color:inherit;padding:0 1px;border-radius:2px}
+mark{background:linear-gradient(transparent 52%,#ffe17a 52%);color:var(--mk-ink);padding:0 1px;border-radius:2px}
 
 /* structured result */
 .result .mk-kpis{margin:14px 0 8px}.mk-kpi-v.txt{font-family:inherit;font-size:20px;line-height:1.3}
@@ -350,7 +350,7 @@ mark{background:linear-gradient(transparent 52%,#ffe17a 52%);color:inherit;paddi
 
 /* responsive */
 @media (max-width:900px){
-  .stats{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))} /* 兩欄一樣闊（2026-12 Impeccable 評審）*/
   
   .persona{grid-template-columns:repeat(2,1fr)}
   .pcard{border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}
@@ -601,7 +601,7 @@ footer .mk-ecard{margin-top:28px}
 .mk-ecard-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;background:var(--mk-brand-ink);color:#fff!important;font-weight:700;font-size:16px;text-decoration:none!important;white-space:nowrap}
 .mk-ecard-btn:hover{background:var(--mk-deep)}
 .mk-ecard-qr{display:none}
-.mk-copy{margin:14px 0 0;font-size:13px;color:var(--mk-muted);font-family:var(--mk-sans)}
+.mk-copy{margin:14px 0 0;font-size:13px;color:var(--mk-muted);font-family:var(--mk-sans);text-wrap:balance} /* 手機唔好剩「版權所有。」一行（2026-12 Impeccable 評審）*/
 .mk-print-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--mk-brand);background:var(--mk-surface);color:var(--mk-brand-ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
 .mk-print-btn:hover{background:var(--mk-brand-soft)}
 .mk-print-head{display:none}
@@ -782,6 +782,7 @@ section.ph .sec-no{background:var(--c-ink);color:#fff}
 .stat:nth-child(1){--c:var(--mk-cat-1)} .stat:nth-child(2){--c:var(--mk-cat-2)} .stat:nth-child(3){--c:var(--mk-cat-3)} .stat:nth-child(4){--c:var(--mk-cat-4)}
 .pcard.sa{--sc:var(--mk-cat-1-ink);--sc-soft:var(--mk-cat-1-soft)} .pcard.sb{--sc:var(--mk-cat-4-ink);--sc-soft:var(--mk-cat-4-soft)} .pcard.sc{--sc:var(--mk-cat-3-ink);--sc-soft:var(--mk-cat-3-soft)}
 .jstep.pa{--jc:var(--mk-cat-1)} .jstep.pb{--jc:var(--mk-cat-2)} .jstep.pc{--jc:var(--mk-cat-3)}
+.jstep.pb .jdot{background:var(--mk-cat-2-ink);border-color:var(--mk-cat-2-ink)} /* 白字要夠 4.5:1：底色用文字色（2026-12 Impeccable 評審）*/
 .phases div:first-child{border-color:var(--mk-cat-1);color:var(--mk-cat-1-ink)} .phases div:nth-child(2){border-color:var(--mk-cat-2);color:var(--mk-cat-2-ink)} .phases div:last-child{border-color:var(--mk-cat-3);color:var(--mk-cat-3-ink)}
 .tag.c-green{background:var(--mk-cat-1-soft);color:var(--mk-cat-1-ink)} .tag.c-blue{background:var(--mk-cat-2-soft);color:var(--mk-cat-2-ink)} .tag.c-purple{background:var(--mk-cat-3-soft);color:var(--mk-cat-3-ink)}
 .hd-a{background:var(--mk-cat-1)} .hd-b{background:var(--mk-cat-2)}
@@ -863,6 +864,7 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
   .counts .cnt{padding-bottom:0!important}
   .cnt-note{font-size:9pt}
 }
+@media (max-width:420px){.stat,.stat+.stat{padding-left:16px;padding-right:16px}.stat .v{font-size:23px}} /* 手機：長數字（例如 $2,590,000）唔好撐出卡片 */
 </style>
 </head>
 <body>
@@ -907,7 +909,7 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
 
 <!-- PERSONA -->
 <section class="no-print">
-  <div class="sec-head"><div class="sec-no">START</div><div><h2>按你的情況閱讀</h2><p>選擇最接近的情況，直接跳到相關部分。</p></div></div>
+  <div class="sec-head"><div class="sec-no">導讀</div><div><h2>按你的情況閱讀</h2><p>選擇最接近的情況，直接跳到相關部分。</p></div></div>
   <div class="persona">
     <a class="pcard sa" href="#eligibility"><div class="stage">申請前</div><h3>快到 65 歲</h3><p>有甚麼條件、入息及資產上限是多少、自住樓計不計。</p><span class="go">申請資格 →</span></a>
     <a class="pcard sa" href="#counts"><div class="stage">申請前</div><h3>有積蓄、有保單</h3><p>存款、強積金、保險現金價值、年金怎樣計算。</p><span class="go">甚麼要計、甚麼不計 →</span></a>
