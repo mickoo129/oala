@@ -31,6 +31,8 @@ body{margin:0;background:var(--bg);color:var(--ink);
   font-size:var(--fs);line-height:1.65;-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
+/* 文中連結加底線，唔好只靠顏色分辨（WCAG 1.4.1） */
+main :is(p,li,td,dd,div.next) a:not([class]){text-decoration:underline;text-underline-offset:2px}
 h1,h2,h3,h4{font-family:var(--mk-sans);letter-spacing:-.015em;line-height:1.25;margin:0;font-weight:600}
 b,strong{font-weight:600;color:var(--ink)}
 .wrap{max-width:calc(1320px + 2 * var(--mk-gutter));margin:0 auto;padding:0 var(--mk-gutter)}
@@ -96,7 +98,7 @@ h3.block{font-size:21px;margin:44px 0 14px}
 .jstep{position:relative;padding-right:10px}
 .jdot{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:14px;position:relative;z-index:1;font-variant-numeric:tabular-nums;border:1px solid var(--accent);background:var(--card);color:var(--accent)}
 .jstep.solid .jdot{background:var(--accent);color:var(--accent-ink)}
-.jstep h4{font-size:15px;margin-top:12px}
+.jstep h3{font-size:15px!important;margin-top:12px!important;margin-bottom:0!important}
 .jstep p{font-size:13px;color:var(--muted);margin:4px 0 0;line-height:1.45}
 .phases{display:grid;grid-template-columns:4fr 2fr 2fr;margin-top:18px;font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.04em}
 .phases div{border-top:2px solid var(--line2);padding-top:6px;margin-right:10px}
@@ -149,7 +151,7 @@ table.txt th:first-child{width:22%}
 .steps>li:after{content:"";position:absolute;left:17.5px;top:42px;bottom:6px;width:1px;background:var(--line2)}
 .steps>li:last-child{padding-bottom:0}
 .steps>li:last-child:after{display:none}
-.steps h4{font-size:18px;padding-top:5px}
+.steps h3{font-size:18px;padding-top:5px;margin:0}
 .steps p{margin:6px 0 0;color:var(--ink2)}
 .steps .meta{display:inline-block;margin-top:10px;font-size:13px;color:var(--muted);border:1px solid var(--line2);padding:2px 9px;border-radius:6px}
 
@@ -160,7 +162,7 @@ table.txt th:first-child{width:22%}
 .rt-row .when{padding:20px 22px;background:var(--panel);font-weight:600;font-size:16px}
 .rt-row .when small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
 .rt-row .what{padding:20px 24px}
-.rt-row .what h4{font-size:17px;margin-bottom:4px}
+.rt-row .what h3{font-size:17px;margin-bottom:4px}
 .rt-row .what p{margin:0;color:var(--ink2)}
 
 /* tier ladder */
@@ -477,7 +479,7 @@ mark{background:linear-gradient(transparent 52%,#ffe17a 52%);color:inherit;paddi
   .steps>li{padding:0 0 10px 44px}
   .steps>li:before{width:28px;height:28px;font-size:10pt}
   .steps>li:after{display:none}
-  .steps h4{font-size:10.5pt;padding-top:3px}
+  .steps h3{font-size:10.5pt;padding-top:3px}
   .steps .meta{margin-top:4px}
   /* 常見問題兩欄 */
   .faq{columns:2;column-gap:14px;border:0;background:none;overflow:visible}
@@ -514,7 +516,7 @@ mark{background:linear-gradient(transparent 52%,#ffe17a 52%);color:inherit;paddi
 .sum-box{margin-top:6px;padding:12px 14px;border-radius:10px;background:var(--panel);display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px;color:var(--ink2)}
 .sum-box b{font-family:var(--mk-num);font-size:22px;font-weight:600}
 .fgroup{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;margin-top:2px}
-.fgroup>h4{font-size:16px;margin:0 0 4px}
+.fgroup>h3{font-size:16px!important;margin:0 0 4px!important}
 .fgroup>.hint{font-size:13.5px;color:var(--muted);margin:0 0 12px}
 .form.f3{grid-template-columns:repeat(3,1fr)}
 .calc-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
@@ -635,7 +637,7 @@ footer .mk-ecard{margin-top:28px}
 .mk-sub{display:block;margin-top:2px;color:inherit;font-size:12px;font-weight:500;letter-spacing:0;opacity:.78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mk-header .mk-title,.mk-header .mk-name{color:#fff}
 .mk-header .mk-sub{color:#C9DDD8;opacity:1}
-/* 分頁掣／導覽：每粒加 .mk-tab 同 .mk-cat-N（或者自己設 --c、--c-ink）；選中用 .on／.active／aria-selected／aria-pressed／aria-current */
+/* 分頁掣／導覽：每粒加 .mk-tab 同 .mk-cat-N（或者自己設 --c、--c-ink）；選中嗰粒加 aria-current="page"（無障礙標準寫法；舊工具嘅 .on／.active／aria-selected／aria-pressed 樣式照支援） */
 .mk-tabs{--c:var(--mk-brand);--c-ink:var(--mk-brand-ink);display:flex;align-items:center;gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
 .mk-tabs::-webkit-scrollbar{display:none}
 .mk-tab{display:inline-flex;align-items:center;gap:6px;flex:none;padding:6px 10px;border:0;border-radius:999px;background:none;color:#D7E7E3;font-family:var(--mk-sans);font-size:14px;font-weight:500;line-height:1.4;white-space:nowrap;text-decoration:none;cursor:pointer;box-shadow:none}
@@ -744,6 +746,15 @@ tr.mk-row [class^="mk-ic-"],.mk-kpi-t [class^="mk-ic-"]{color:var(--c-ink,var(--
 .mk-ic-shopping-cart{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0'/%3E%3Cpath d='M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0'/%3E%3Cpath d='M17 17h-11v-14h-2'/%3E%3Cpath d='M6 5l14 1l-1 7h-13'/%3E%3C/svg%3E")}
 .mk-ic-thumb-up{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3'/%3E%3C/svg%3E")}
 .mk-ic-chart-line{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19l16 0'/%3E%3Cpath d='M4 15l4 -6l4 2l4 -5l4 4'/%3E%3C/svg%3E")}
+/* ---- 無障礙（2026 年 12 月，WCAG 2.1 AA） ---- */
+/* 頁頭工具名可以係 <h1 class="mk-name">（內容冇 <h1> 嘅工具），樣式同 <span> 一樣 */
+:where(h1).mk-name{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit;color:inherit;letter-spacing:inherit}
+/* 鍵盤 focus：掣、連結、可捲動框等用 2px 深綠外框；深色頁頭／頁尾入面用白色 */
+:focus-visible{outline:2px solid var(--mk-brand-ink);outline-offset:2px}
+.mk-header :focus-visible,.mk-footer :focus-visible{outline-color:#fff}
+.mk-tabs :focus-visible{outline-offset:-2px} /* 分頁列會左右捲動（overflow），外框畫入面先唔會被切走 */
+/* 輸入欄、下拉選單：唔用外框，邊轉宏利綠再加一圈內邊（共 2px，喺框入面，唔算陰影） */
+:where(input:not([type=checkbox],[type=radio],[type=range],[type=button],[type=submit],[type=reset],[type=file]),select,textarea):focus{outline:none;border-color:var(--mk-brand);box-shadow:inset 0 0 0 1px var(--mk-brand)}
 /* ===== MKPA 統一標準 完 ===== */
 /* 平板同手機：導覽落第二行（跟 MKPA 標準頁頭） */
 @media (max-width:1279px){.bar .brand{flex:1;min-width:0}}
@@ -909,12 +920,12 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
 <section id="journey" class="alt">
   <div class="sec-head"><div class="sec-no">00 總覽</div><div><h2>由申請到持續領取的六個階段</h2><p>長生津屬入息及資產審查的津貼，獲批之後仍要遵守居港規定，並定期接受覆檢。</p></div></div>
   <div class="journey j6">
-    <div class="jstep pa"><div class="jdot">1</div><h4>檢查資格</h4><p>65 歲、居港 7 年、申請前一年連續居港</p></div>
-    <div class="jstep pa"><div class="jdot">2</div><h4>計算入息資產</h4><p>以填表當日計算，夫婦要合併</p></div>
-    <div class="jstep pa"><div class="jdot">3</div><h4>遞交申請</h4><p>網上、郵寄、傳真或親身，生日前一個月可遞表</p></div>
-    <div class="jstep pb"><div class="jdot">4</div><h4>會面核實</h4><p>社署約見，核對身份證明、旅行證件及財務文件</p></div>
-    <div class="jstep pc"><div class="jdot">5</div><h4>每月發放</h4><p>存入申請人個人銀行戶口，由收件或合資格日起計</p></div>
-    <div class="jstep pc"><div class="jdot">6</div><h4>持續申報及覆檢</h4><p>每年在港最少 60 日，六年一個覆檢周期</p></div>
+    <div class="jstep pa"><div class="jdot">1</div><h3>檢查資格</h3><p>65 歲、居港 7 年、申請前一年連續居港</p></div>
+    <div class="jstep pa"><div class="jdot">2</div><h3>計算入息資產</h3><p>以填表當日計算，夫婦要合併</p></div>
+    <div class="jstep pa"><div class="jdot">3</div><h3>遞交申請</h3><p>網上、郵寄、傳真或親身，生日前一個月可遞表</p></div>
+    <div class="jstep pb"><div class="jdot">4</div><h3>會面核實</h3><p>社署約見，核對身份證明、旅行證件及財務文件</p></div>
+    <div class="jstep pc"><div class="jdot">5</div><h3>每月發放</h3><p>存入申請人個人銀行戶口，由收件或合資格日起計</p></div>
+    <div class="jstep pc"><div class="jdot">6</div><h3>持續申報及覆檢</h3><p>每年在港最少 60 日，六年一個覆檢周期</p></div>
   </div>
   <div class="phases p6"><div>申請前</div><div>審批</div><div>領取期間</div></div>
 </section>
@@ -1046,12 +1057,12 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
   <div class="sec-head"><div class="sec-no">03 流程</div><div><h2>申請流程</h2><p>所有申請手續須在香港辦理，社署收到申請後會安排會面。</p></div></div>
   <div class="grid2">
     <ol class="steps">
-      <li><h4>準備：計算入息及資產</h4><p>以<mark>填寫申請表當日</mark>計算；夫婦或同居要連同對方一起計。可先用本頁「快速計算」初步評估。</p><span class="meta">申請前</span></li>
-      <li><h4>索取及填寫申請表</h4><p>在社署網頁下載或到社會保障辦事處索取申請表及指引，填妥個人資料、居港情況、入息及資產、旅行證件及銀行戶口部分，並簽署聲明。</p><span class="meta">可由親友代辦</span></li>
-      <li><h4>遞交申請</h4><p>可經網上表格、郵寄、傳真、電郵、電話，或親身交到住址所屬的社會保障辦事處；亦可由政府部門或社福機構轉介。</p><span class="meta">最早 65 歲生日前一個月</span></li>
-      <li><h4>社署會面核實</h4><p>職員約見申請人，核對身份證明、旅行證件出入境紀錄及財務文件正本。體弱或行動不便可安排家訪。</p><span class="meta">帶齊正本</span></li>
-      <li><h4>批核及開始發放</h4><p>津貼由社署<b>收到申請當日</b>或<b>符合資格當日</b>（以較遲者為準）起計，存入申請人個人銀行戶口。</p><span class="meta">不接受聯名戶口</span></li>
-      <li><h4>領取期間持續申報</h4><p>搬屋、婚姻狀況改變、入住院舍或醫院、入息資產超出限額、離港超出容許日數等，都要即時通知社署。</p><span class="meta">見「申報要求」</span></li>
+      <li><h3>準備：計算入息及資產</h3><p>以<mark>填寫申請表當日</mark>計算；夫婦或同居要連同對方一起計。可先用本頁「快速計算」初步評估。</p><span class="meta">申請前</span></li>
+      <li><h3>索取及填寫申請表</h3><p>在社署網頁下載或到社會保障辦事處索取申請表及指引，填妥個人資料、居港情況、入息及資產、旅行證件及銀行戶口部分，並簽署聲明。</p><span class="meta">可由親友代辦</span></li>
+      <li><h3>遞交申請</h3><p>可經網上表格、郵寄、傳真、電郵、電話，或親身交到住址所屬的社會保障辦事處；亦可由政府部門或社福機構轉介。</p><span class="meta">最早 65 歲生日前一個月</span></li>
+      <li><h3>社署會面核實</h3><p>職員約見申請人，核對身份證明、旅行證件出入境紀錄及財務文件正本。體弱或行動不便可安排家訪。</p><span class="meta">帶齊正本</span></li>
+      <li><h3>批核及開始發放</h3><p>津貼由社署<b>收到申請當日</b>或<b>符合資格當日</b>（以較遲者為準）起計，存入申請人個人銀行戶口。</p><span class="meta">不接受聯名戶口</span></li>
+      <li><h3>領取期間持續申報</h3><p>搬屋、婚姻狀況改變、入住院舍或醫院、入息資產超出限額、離港超出容許日數等，都要即時通知社署。</p><span class="meta">見「申報要求」</span></li>
     </ol>
     <div class="stack">
       <div class="card">
@@ -1090,9 +1101,9 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
 
   <h3 class="block">出入境：在港居住日數</h3>
   <div class="rt">
-    <div class="rt-row"><div class="when">申請前一年<small>連續居港要求</small></div><div class="what"><h4>離港合共不超過 90 日</h4><p>仍當作連續在港居住。在外地受僱工作的日數，有證明可不計；因病在外地治療超過 90 日可由社署酌情處理。</p></div></div>
-    <div class="rt-row"><div class="when">領取期間<small>每個付款年度</small></div><div class="what"><h4>在港住滿 60 日，可離港最多 305 日</h4><p>付款年度由符合資格日起每 12 個月計。在港（廣東或福建計劃則為在該省）住滿 60 日，該年可離開最多 305 日（閏年 306 日）而照領全年津貼。</p></div></div>
-    <div class="rt-row"><div class="when">住不滿 60 日<small>該付款年度</small></div><div class="what"><h4>只按實際在港日數發放</h4><p>不設離港寬限，<span class="key">多領的津貼須退還社署</span>。</p></div></div>
+    <div class="rt-row"><div class="when">申請前一年<small>連續居港要求</small></div><div class="what"><h3>離港合共不超過 90 日</h3><p>仍當作連續在港居住。在外地受僱工作的日數，有證明可不計；因病在外地治療超過 90 日可由社署酌情處理。</p></div></div>
+    <div class="rt-row"><div class="when">領取期間<small>每個付款年度</small></div><div class="what"><h3>在港住滿 60 日，可離港最多 305 日</h3><p>付款年度由符合資格日起每 12 個月計。在港（廣東或福建計劃則為在該省）住滿 60 日，該年可離開最多 305 日（閏年 306 日）而照領全年津貼。</p></div></div>
+    <div class="rt-row"><div class="when">住不滿 60 日<small>該付款年度</small></div><div class="what"><h3>只按實際在港日數發放</h3><p>不設離港寬限，<span class="key">多領的津貼須退還社署</span>。</p></div></div>
   </div>
 
   <h3 class="block">領取期間須即時通知社署</h3>
@@ -1108,11 +1119,11 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
 <section id="review" class="ph c5">
   <div class="sec-head"><div class="sec-no">05 審查</div><div><h2>獲批之後的定期審查</h2><p>社署由 2019 年起覆檢所有長生津個案，並持續與其他部門核對資料。</p></div></div>
   <div class="rt">
-    <div class="rt-row"><div class="when">持續進行<small>資料核對</small></div><div class="what"><h4>與政府部門及機構核對</h4><p>包括入境處、懲教署、土地註冊處、公司註冊處、醫管局、運輸署及香港年金公司等，亦可向銀行查詢。出入境紀錄會自動核對。</p></div></div>
-    <div class="rt-row"><div class="when">每六年一次<small>定期覆檢</small></div><div class="what"><h4>社署寄信通知用哪種方式</h4><p>每個個案大約每六年覆檢一次。社署會寄出覆檢通知書，列明用以下其中<b>一種</b>方式：郵遞覆檢或全面覆檢。</p></div></div>
-    <div class="rt-row"><div class="when">方式一<small>郵遞覆檢</small></div><div class="what"><h4>填表寄回即可</h4><p>收到覆檢通知書及表格後，填報本人及配偶的入息及資產，簽署後於<mark>通知書日期起一個月內</mark>用回郵信封寄回。社署有需要時會再要求證明文件。</p></div></div>
-    <div class="rt-row"><div class="when">方式二<small>全面覆檢（面見）</small></div><div class="what"><h4>按約見時間會面</h4><p>帶同填妥的覆檢表及所有入息、資產證明正本到社會保障辦事處；體弱或行動不便可安排家訪。</p></div></div>
-    <div class="rt-row"><div class="when">隨時<small>個別跟進</small></div><div class="what"><h4>家訪或郵遞查詢</h4><p>社署可按需要抽查，受助人須全面合作。</p></div></div>
+    <div class="rt-row"><div class="when">持續進行<small>資料核對</small></div><div class="what"><h3>與政府部門及機構核對</h3><p>包括入境處、懲教署、土地註冊處、公司註冊處、醫管局、運輸署及香港年金公司等，亦可向銀行查詢。出入境紀錄會自動核對。</p></div></div>
+    <div class="rt-row"><div class="when">每六年一次<small>定期覆檢</small></div><div class="what"><h3>社署寄信通知用哪種方式</h3><p>每個個案大約每六年覆檢一次。社署會寄出覆檢通知書，列明用以下其中<b>一種</b>方式：郵遞覆檢或全面覆檢。</p></div></div>
+    <div class="rt-row"><div class="when">方式一<small>郵遞覆檢</small></div><div class="what"><h3>填表寄回即可</h3><p>收到覆檢通知書及表格後，填報本人及配偶的入息及資產，簽署後於<mark>通知書日期起一個月內</mark>用回郵信封寄回。社署有需要時會再要求證明文件。</p></div></div>
+    <div class="rt-row"><div class="when">方式二<small>全面覆檢（面見）</small></div><div class="what"><h3>按約見時間會面</h3><p>帶同填妥的覆檢表及所有入息、資產證明正本到社會保障辦事處；體弱或行動不便可安排家訪。</p></div></div>
+    <div class="rt-row"><div class="when">隨時<small>個別跟進</small></div><div class="what"><h3>家訪或郵遞查詢</h3><p>社署可按需要抽查，受助人須全面合作。</p></div></div>
   </div>
   <h3 class="block">覆檢結果</h3>
   <div class="ladder">
@@ -1138,13 +1149,13 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
         <label class="chk on"><input type="checkbox" id="c_7" checked> 成為香港居民滿 7 年</label>
         <label class="chk on"><input type="checkbox" id="c_1" checked> 過去一年離港合共不超過 90 日</label></div>
 
-      <div class="fgroup"><h4>每月入息</h4><p class="hint" id="h_inc">本人每月收入。不計子女家用、樓按每月款項。</p></div>
+      <div class="fgroup"><h3>每月入息</h3><p class="hint" id="h_inc">本人每月收入。不計子女家用、樓按每月款項。</p></div>
       <div class="field"><label for="i_w">工作收入（$）</label><input id="i_w" type="number" inputmode="numeric" min="0" placeholder="沒有可留空"><div class="hint">包括兼職、自僱</div></div>
       <div class="field"><label for="i_p">長俸、退休金（$）</label><input id="i_p" type="number" inputmode="numeric" min="0" placeholder="沒有可留空"></div>
       <div class="field"><label for="i_r">淨租金、年金及其他（$）</label><input id="i_r" type="number" inputmode="numeric" min="0" placeholder="沒有可留空"><div class="hint">租金扣差餉地租；年金按月攤分</div></div>
       <div class="field" style="grid-column:1/-1"><div class="sum-box"><span>每月入息合計</span><b id="s_inc">$0</b></div></div>
 
-      <div class="fgroup"><h4>資產</h4><p class="hint" id="h_ast">本人名下資產。不計（毋須填寫）：自住物業及車位、已繳年金保費、首飾，以及有人壽、醫療、危疾等保障的保單。沒有保險成份的保單，現金價值填入「其他」。</p></div>
+      <div class="fgroup"><h3>資產</h3><p class="hint" id="h_ast">本人名下資產。不計（毋須填寫）：自住物業及車位、已繳年金保費、首飾，以及有人壽、醫療、危疾等保障的保單。沒有保險成份的保單，現金價值填入「其他」。</p></div>
       <div class="field"><label for="a_c">現金及銀行存款（$）</label><input id="a_c" type="number" inputmode="numeric" min="0" placeholder="沒有可留空"><div class="hint">港幣、外幣、定期都計</div></div>
       <div class="field"><label for="a_i">股票、基金、債券、黃金（$）</label><input id="a_i" type="number" inputmode="numeric" min="0" placeholder="沒有可留空"></div>
       <div class="field"><label for="a_p">非自住物業及車位（$）</label><input id="a_p" type="number" inputmode="numeric" min="0" placeholder="沒有可留空"><div class="hint">包括內地祖屋，按市值</div></div>
@@ -1455,7 +1466,7 @@ const navLinks = [...document.querySelectorAll("#nav a")];
 const secs = navLinks.map(a => document.querySelector(a.getAttribute("href")));
 addEventListener("scroll", () => {
   let cur = 0; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 140) cur = i; });
-  navLinks.forEach((a, i) => a.classList.toggle("on", i === cur && scrollY > 200));
+  navLinks.forEach((a, i) => { const on = i === cur && scrollY > 200; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); });
 }, { passive: true });
 </script>
 <script>
@@ -1494,5 +1505,11 @@ var l=a.offsetLeft-nav.offsetLeft,r=l+a.offsetWidth;if(l<nav.scrollLeft||r>nav.s
 })();
 </script>
 <!-- /MKPA 列印保護 -->
+<script>/* MKPA 標準：可捲動框（闊表格等）加 tabindex／role／aria-label，等鍵盤都捲到；新加入嘅表格自動處理 */
+(function(){var SEL='.table-wrap,.table-scroll,.tbl-wrap,.cmpwrap,.mk-scroll',t=0;
+function lab(w){var e=w,h=null;while(e&&e!==document.body&&!h){var p=e.previousElementSibling;while(p&&!h){if(/^H[1-4]$/.test(p.tagName))h=p;else if(p.querySelectorAll){var q=p.querySelectorAll('h1,h2,h3,h4');if(q.length)h=q[q.length-1];}p=p.previousElementSibling;}e=e.parentElement;}
+return (h?h.textContent.replace(/\s+/g,' ').trim().slice(0,40)+'：':'')+'表格，可左右捲動';}
+function fix(){t=0;document.querySelectorAll(SEL).forEach(function(w){if(w.hasAttribute('tabindex'))return;w.tabIndex=0;w.setAttribute('role','region');if(!w.hasAttribute('aria-label'))w.setAttribute('aria-label',lab(w));});}
+fix();new MutationObserver(function(){if(!t)t=requestAnimationFrame(fix);}).observe(document.body,{childList:true,subtree:true});})();</script>
 </body>
 </html>
