@@ -785,6 +785,17 @@ tr.mk-row [class^="mk-ic-"],.mk-kpi-t [class^="mk-ic-"]{color:var(--c-ink,var(--
 .mk-tiers-lab>span.on{color:var(--mk-ink);font-weight:700}
 .mk-tiers-lab>span>i{font-style:normal;white-space:nowrap;font-family:"Barlow","Noto Sans HK",system-ui,sans-serif}
 @media print{.mk-limit-bar,.mk-tiers-bar>span{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* 按客人情況列印（2026 年 12 月）：.mk-print-case 列印版頂寫「列印情況」；.mk-pask 係「想印哪一份？」對話框（mkPrintAsk） */
+.mk-print-case{display:none}
+@media print{.mk-print-case:not(:empty){display:block;margin:0 0 12px;padding:7px 12px;border:1px solid #CFD8D6;border-left:4px solid var(--mk-brand);border-radius:6px;font-size:10.5pt;line-height:1.5;color:var(--mk-ink);break-inside:avoid}.mk-print-case b{color:var(--mk-deep)}.mk-pask{display:none!important}}
+.mk-pask{border:0;border-radius:14px;padding:20px;width:min(420px,calc(100vw - 32px));box-shadow:0 12px 40px rgba(0,0,0,.22);color:var(--mk-ink);font-family:"Noto Sans HK","PingFang HK","Microsoft JhengHei",system-ui,sans-serif}
+.mk-pask::backdrop{background:rgba(14,30,28,.45)}
+.mk-pask h2{margin:0 0 12px;font-size:18px;color:var(--mk-deep)}
+.mk-pask-btn{display:block;width:100%;text-align:left;margin:0 0 10px;padding:12px 14px;border:1px solid var(--mk-line);border-radius:10px;background:#fff;font:inherit;font-size:16px;font-weight:700;color:var(--mk-ink);cursor:pointer;min-height:44px}
+.mk-pask-btn small{display:block;margin-top:2px;font-size:13px;font-weight:400;color:var(--mk-muted)}
+.mk-pask-btn.on{border-color:var(--mk-brand);box-shadow:inset 0 0 0 1px var(--mk-brand);background:var(--mk-brand-soft)}
+.mk-pask-btn:hover{border-color:var(--mk-brand)}
+.mk-pask-x{display:block;margin:4px auto 0;padding:8px 16px;border:0;background:none;font:inherit;font-size:14px;color:var(--mk-muted);cursor:pointer;min-height:40px}
 /* ===== MKPA 統一標準 完 ===== */
 /* 平板同手機：導覽落第二行（跟 MKPA 標準頁頭） */
 @media (max-width:1279px){.bar .brand{flex:1;min-width:0}}
@@ -854,7 +865,7 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
 .res-in dl>div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:3px 0;font-size:9.5pt}
 .res-in dt{color:var(--muted)} .res-in dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
 @media print{
-  body.print-calc-only main>*:not(#tools){display:none!important}
+  body.print-calc-only main>*:not(#tools):not(#printCase){display:none!important}
   body.print-calc-only #tools{break-before:auto!important;padding-top:0!important}
   body.print-calc-only footer .src{display:none!important}
   .res-in{break-inside:avoid}
@@ -913,12 +924,13 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
     </nav>
     <div class="tools">
       <button type="button" class="mk-share-btn" onclick="shareCalc()">分享<span class="mk-long">呢個方案</span></button>
-      <button type="button" class="mk-print-btn" onclick="window.print()">列印<span class="mk-long"> / 存 PDF</span></button>
+      <button type="button" class="mk-print-btn" onclick="oalaPrint()">列印<span class="mk-long"> / 存 PDF</span></button>
     </div>
   </div>
 </header>
 
 <main class="wrap">
+<div class="mk-print-case" id="printCase"></div>
 
 <!-- HERO -->
 <div class="hero">
@@ -1446,6 +1458,41 @@ $("#c_print").addEventListener("click", () => {
   window.print();
 });
 addEventListener("afterprint", () => document.body.classList.remove("print-calc-only"));
+/* 按客人情況列印：頂部「列印情況」；計過就問只印結果定全份（標準 mkPrintAsk） */
+function oalaPrintFill(){
+  const done = $("#c_res").classList.contains("show");
+  if (!done) { $("#printCase").innerHTML = ""; return; }
+  const sel = id => $(id).options[$(id).selectedIndex].text;
+  const parts = ["年齡：<b>" + $("#c_age").value + " 歲</b>", "婚姻狀況：<b>" + sel("#c_mar") + "</b>", "打算居住在：<b>" + sel("#c_loc") + "</b>"];
+  $("#printCase").innerHTML = "列印情況　" + parts.join("　・　") + (document.body.classList.contains("print-calc-only") ? "" : "　・　快速計算結果見「快速計算」一節");
+}
+addEventListener("beforeprint", oalaPrintFill);
+function oalaPrint(){
+  mkPrintAsk({ ready: () => $("#c_res").classList.contains("show"), onlyClass: "print-calc-only",
+    only: "只印這位長者的計算結果", onlyNote: "填寫的資料、能否領取、入息資產對上限，約 1–2 頁",
+    full: "印全份指南", fullNote: "所有章節，頁數較多；頂部同樣列出這位長者的情況" });
+}
+/* 標準 mkPrintAsk（mkpa-tools/_standard/snippets.html 第 9 段） */
+function mkPrintAsk(o){
+  o = o || {};
+  if (window.mkPrintBlocked && window.mkPrintBlocked()) { window.mkPrintHelp && window.mkPrintHelp(); return; }
+  if (o.ready && !o.ready()) { window.print(); return; }
+  var d = document.getElementById('mkPask');
+  if (!d) { d = document.createElement('dialog'); d.id = 'mkPask'; d.className = 'mk-pask'; d.setAttribute('aria-labelledby', 'mkPaskT'); document.body.appendChild(d); }
+  d.innerHTML = '<h2 id="mkPaskT">想印哪一份？</h2>'
+    + '<button type="button" class="mk-pask-btn on" data-m="only">' + (o.only || '只印這位客人的情況') + '<small>' + (o.onlyNote || '') + '</small></button>'
+    + '<button type="button" class="mk-pask-btn" data-m="full">' + (o.full || '印全份') + '<small>' + (o.fullNote || '') + '</small></button>'
+    + '<button type="button" class="mk-pask-x" data-m="x">取消</button>';
+  d.onclick = function(e){
+    var b = e.target.closest && e.target.closest('button'); if (!b) return;
+    d.close(); if (b.dataset.m === 'x') return;
+    if (b.dataset.m === 'only') document.body.classList.add(o.onlyClass || 'mk-print-only');
+    setTimeout(function(){ window.print(); }, 60);
+  };
+  d.showModal(); d.querySelector('.mk-pask-btn').focus();
+}
+
+
 
 /* 分享：設定放喺網址 # 後面（唔包括姓名） */
 function encodeState() {
