@@ -368,13 +368,16 @@ mark{background:linear-gradient(transparent 52%,#ffe17a 52%);color:var(--mk-ink)
   .phases{display:none}
 }
 @media (max-width:680px){
+  .hero h1{font-size:30px}
+  .hero .lead{font-size:17px;margin-top:10px}
+  .hero-cta{width:100%;margin-top:16px}
   .wrap{padding:0 16px}
   .bar .wrap{flex-wrap:wrap;height:auto;row-gap:0;padding-top:8px}
   .brand{flex:1;min-width:0}
   .brand span{overflow:hidden;text-overflow:ellipsis}
   .bar .wrap>.nav{order:3;flex:none;width:100%;margin:6px 0}
   html{scroll-padding-top:110px}
-  .hero{padding:44px 0 28px}
+  .hero{padding:24px 0 24px}
   .persona{grid-template-columns:1fr}
   .pcard{border-right:0!important;border-bottom:1px solid var(--line)!important}
   .pcard:last-child{border-bottom:0!important}
@@ -524,9 +527,6 @@ mark{background:linear-gradient(transparent 52%,#ffe17a 52%);color:var(--mk-ink)
 .res-amt .k{font-size:13px;color:var(--muted)}
 .res-amt .v{font-family:var(--mk-num);font-size:26px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
 .res-amt .v small{font-family:var(--mk-sans);font-size:14px;font-weight:500;color:var(--ink2);margin-left:6px}
-.bar-meter{height:8px;border-radius:99px;background:var(--panel);margin-top:6px;overflow:hidden;max-width:420px}
-.bar-meter i{display:block;height:100%;border-radius:99px;background:var(--brand)}
-.bar-meter i.w{background:var(--amber-fill)} .bar-meter i.x{background:var(--alert)}
 .calc-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .btn.ghost{background:var(--card);color:var(--accent);border:1px solid var(--accent-line)}
 .btn.ghost:hover{background:var(--accent-soft);filter:none}
@@ -757,6 +757,34 @@ tr.mk-row [class^="mk-ic-"],.mk-kpi-t [class^="mk-ic-"]{color:var(--c-ink,var(--
 /* 輸入框提示字最少 4.5:1（2026-12 Impeccable 評審）；工具唔好改淡 */
 ::placeholder{color:#6B7877;opacity:1}
 :where(input:not([type=checkbox],[type=radio],[type=range],[type=button],[type=submit],[type=reset],[type=file]),select,textarea):focus{outline:none;border-color:var(--mk-brand);box-shadow:inset 0 0 0 1px var(--mk-brand)}
+/* 上限對照條（2026 年 12 月）：「你的數字 vs 上限」結果（長生津、公屋、富戶等）。
+   <div class="mk-limit ok|warn|bad"><div class="mk-limit-h"><span class="mk-limit-k">資產</span><span class="mk-limit-v"><b>$520,000</b>／上限 $590,000</span></div>
+   <div class="mk-limit-bar"><i style="width:88%"></i></div><div class="mk-limit-gap">仍有 $70,000</div></div>
+   ok：上限 90% 以下；warn：90%–100%（接近上限）；bad：超出。數字同「仍有／超出」一定要寫，唔可以只靠條同顏色。 */
+.mk-limit{margin:10px 0;--lc:var(--mk-brand);--lt:var(--mk-brand-ink)}
+.mk-limit.warn{--lc:#D99A00;--lt:var(--mk-warn)}
+.mk-limit.bad{--lc:var(--mk-danger);--lt:var(--mk-danger)}
+.mk-limit-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;font-size:14px}
+.mk-limit-k{font-weight:700;color:var(--mk-ink)}
+.mk-limit-v{color:var(--mk-muted);font-variant-numeric:tabular-nums}
+.mk-limit-v b{color:var(--mk-ink);font-family:"Barlow","Noto Sans HK",system-ui,sans-serif;font-size:16px}
+.mk-limit-bar{height:10px;border-radius:99px;background:#E7ECEB;overflow:hidden;margin:6px 0 4px}
+.mk-limit-bar>i{display:block;height:100%;border-radius:99px;background:var(--lc);min-width:4px}
+.mk-limit-gap{font-size:14px;font-weight:700;color:var(--lt)}
+/* 分級條：結果有幾級（例如富戶 2.5／3.5／4.5 倍、遷出）。每段 <span style="flex:N" class="lv0…lv4">，選中加 .on；
+   <b class="mk-tiers-pin" style="left:43%">你在這裡</b>；下面 .mk-tiers-lab 每格同一個 flex，寫級別名同起點（<i> 包住數字，手機用「5.2 萬」咁短）。 */
+.mk-tiers{position:relative;padding-top:26px;margin:10px 0}
+.mk-tiers-bar,.mk-tiers-lab{display:flex;gap:2px}
+.mk-tiers-bar>span{height:12px;opacity:.35}
+.mk-tiers-bar>span:first-child{border-radius:99px 0 0 99px}.mk-tiers-bar>span:last-child{border-radius:0 99px 99px 0}
+.mk-tiers-bar>span.on{opacity:1;box-shadow:inset 0 0 0 2px rgba(0,0,0,.18)}
+.mk-tiers .lv0{background:var(--mk-brand)}.mk-tiers .lv1{background:#E8B931}.mk-tiers .lv2{background:#D99A00}.mk-tiers .lv3{background:#E0624F}.mk-tiers .lv4{background:var(--mk-danger)}
+.mk-tiers-pin{position:absolute;top:0;transform:translateX(-50%);font-size:12px;font-weight:700;color:var(--mk-ink);white-space:nowrap;background:#fff;border:1px solid var(--mk-line);border-radius:6px;padding:0 6px;line-height:20px}
+.mk-tiers-pin::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-4px;border:4px solid transparent;border-bottom:0;border-top-color:var(--mk-ink)}
+.mk-tiers-lab>span{font-size:12px;line-height:1.35;color:var(--mk-muted);padding-top:4px;min-width:0;overflow-wrap:anywhere}
+.mk-tiers-lab>span.on{color:var(--mk-ink);font-weight:700}
+.mk-tiers-lab>span>i{font-style:normal;white-space:nowrap;font-family:"Barlow","Noto Sans HK",system-ui,sans-serif}
+@media print{.mk-limit-bar,.mk-tiers-bar>span{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 /* ===== MKPA 統一標準 完 ===== */
 /* 平板同手機：導覽落第二行（跟 MKPA 標準頁頭） */
 @media (max-width:1279px){.bar .brand{flex:1;min-width:0}}
@@ -897,13 +925,14 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
   <div class="kicker">長生津 ・ 2026 年度</div>
   <h1><span class="nb">長者生活津貼</span><span class="nb">全程指南</span></h1>
   <p class="lead">65 歲或以上、有經濟需要的香港長者，每月可領 $4,345。由申請資格、入息資產怎樣計、申請流程，到獲批後的出入境限制及定期覆檢，一頁看清。</p>
+  <a href="#tools" class="btn hero-cta mk-no-print">快速計算：看看能否領取 →</a>
   <div class="meta-row"><span>資料整理：2026 年 10 月</span><span>金額及限額生效：2026 年 2 月 1 日</span><span>非官方整理，以社會福利署公布為準</span></div>
 
   <div class="stats">
     <div class="stat"><div class="k">每月津貼</div><div class="v">$4,345</div><div class="n">每名合資格長者・2026 年 2 月起</div></div>
     <div class="stat"><div class="k">單身資產上限</div><div class="v">$415,000</div><div class="n">每月入息上限 $10,900</div></div>
     <div class="stat"><div class="k">夫婦資產上限</div><div class="v">$630,000</div><div class="n">每月入息上限 $16,680（二人合計）</div></div>
-    <div class="stat"><div class="k">申請年齡</div><div class="v">65<small>歲</small></div><div class="n">可於生日前一個月內提早申請</div></div>
+    <div class="stat"><div class="k">申請年齡</div><div class="v">65<small> 歲</small></div><div class="n">可於生日前一個月內提早申請</div></div>
   </div>
 </div>
 
@@ -1295,9 +1324,12 @@ document.querySelectorAll("#tools input, #tools select").forEach(el => el.addEve
   if ($("#c_res").classList.contains("show")) evaluate(false);   // 已經計過：改數即時重新計，分享連結同畫面一致
 }));
 
-function meter(val, lim) {
-  const p = lim ? Math.min(100, val / lim * 100) : 0;
-  return `<div class="bar-meter"><i class="${val > lim ? "x" : p >= 90 ? "w" : ""}" style="width:${p}%"></i></div>`;
+/* 標準上限對照條／分級條（mkpa-tools/_standard/snippets.html 第 8 段） */
+function mkLimit(label, val, lim, money){
+  var r = lim ? val / lim : 0, cls = val > lim ? 'bad' : r >= 0.9 ? 'warn' : 'ok';
+  var gap = val > lim ? '超出 ' + money(val - lim) : (cls === 'warn' ? '接近上限，' : '') + '仍有 ' + money(lim - val);
+  return '<div class="mk-limit ' + cls + '"><div class="mk-limit-h"><span class="mk-limit-k">' + label + '</span><span class="mk-limit-v"><b>' + money(val) + '</b>／上限 ' + money(lim) + '</span></div>'
+    + '<div class="mk-limit-bar" aria-hidden="true"><i style="width:' + Math.min(100, r * 100).toFixed(1) + '%"></i></div><div class="mk-limit-gap">' + gap + '</div></div>';
 }
 
 function evaluate(scroll) {
@@ -1327,9 +1359,8 @@ function evaluate(scroll) {
   rows.push(["居港", resOk ? `<span class="ok-t">符合</span>：居港滿 7 年，申請前一年離港不超過 90 日`
     : `<span class="bad-t">未符合</span>：${!y7 ? "成為香港居民未滿 7 年" : ""}${!y7 && !y1 ? "；" : ""}${!y1 ? "申請前一年離港超過 90 日（因病在外地治療可提交證明由社署酌情處理）" : ""}`]);
   // 入息、資產
-  const room = (val, lim) => val <= lim ? `尚有 <b>${f(lim - val)}</b> 空間` : `<span class="key">超出 ${f(val - lim)}</span>`;
-  rows.push(["每月入息", `${f(inc)}／上限 ${f(L.inc)}（${L.name}）：${room(inc, L.inc)}${meter(inc, L.inc)}`]);
-  rows.push(["資產", `${f(ast)}／上限 ${f(L.ast)}（${L.name}）：${room(ast, L.ast)}${meter(ast, L.ast)}`]);
+  rows.push(["每月入息", mkLimit(L.name + "限額", inc, L.inc, f)]);
+  rows.push(["資產", mkLimit(L.name + "限額", ast, L.ast, f)]);
   rows.push(["居住地", locName + (loc === "hk" ? "：每個付款年度須在港住最少 60 日" : "：每個付款年度須在該省住最少 60 日")]);
 
   // 金額
