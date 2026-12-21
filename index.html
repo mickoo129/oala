@@ -797,7 +797,7 @@ tr.mk-row [class^="mk-ic-"],.mk-kpi-t [class^="mk-ic-"]{color:var(--c-ink,var(--
 .mk-pask-btn:hover{border-color:var(--mk-brand)}
 .mk-pask-x{display:block;margin:4px auto 0;padding:8px 16px;border:0;background:none;font:inherit;font-size:14px;color:var(--mk-muted);cursor:pointer;min-height:40px}
 /* ---- 要計／不用計一覽（2026 年 12 月，長生津指南長者試用後定）：社會福利工具講「邊啲計入息、邊啲計資產、邊啲唔使計」 ----
-   基本版 .mk-ct：左「要計」（分資產／每月入息）、右「不用計」（可加「可以扣除」一組）。對照版 .mk-ctx：兩個計劃並排，每項兩粒膠囊。
+   基本版 .mk-ct：上下兩段 .mk-ct-sec（資產、每月入息），每段左「要計」、右「不用計」（可加「可以扣除」一組）。對照版 .mk-ctx：兩個計劃並排，每項兩粒膠囊。
    橙色＝要計、綠色＝不用計（喺呢度唔代表人壽）；一定有字同 icon，唔淨靠顏色。字刻意大（長者）。 */
 .mk-ct{margin:28px 0 4px;background:#fff;border:1px solid var(--mk-line);border-radius:18px;padding:24px}
 .mk-ct-h{font-size:26px;line-height:1.3;margin:0 0 6px;color:var(--mk-deep)}
@@ -811,6 +811,13 @@ tr.mk-row [class^="mk-ic-"],.mk-kpi-t [class^="mk-ic-"]{color:var(--c-ink,var(--
 .mk-ct-head i{font-size:24px}
 .mk-ct-grp{display:flex;align-items:center;gap:8px;font-size:19px;margin:16px 0 4px;color:var(--mk-cat-2-ink)}
 .mk-ct-col.no .mk-ct-grp{color:var(--mk-brand-ink)}
+/* 上下兩段（2026-12-21 用家）：每段一個主題（資產／每月入息），段內左「要計」右「不用計」，相關嘅嘢並排 */
+.mk-ct-sec{margin-top:20px}
+.mk-ct-sec+.mk-ct-sec{margin-top:28px;padding-top:22px;border-top:2px solid var(--mk-line)}
+.mk-ct-sec-h{display:flex;align-items:center;gap:10px;font-size:22px;line-height:1.35;margin:0 0 10px;color:var(--mk-deep)}
+.mk-ct-sec-h i{font-size:22px}
+.mk-ct-sec-h small{font-size:16px;font-weight:400;color:var(--mk-muted)}
+.mk-ct-col .mk-ct-none{padding:10px 0;font-size:17px;color:var(--mk-muted)}
 .mk-ct-col ul{list-style:none;margin:0;padding:0}
 .mk-ct-col li{padding:10px 0;border-top:1px solid var(--mk-line)}
 .mk-ct-col.no li{border-top-color:#CDEBDA}
@@ -821,7 +828,7 @@ tr.mk-row [class^="mk-ic-"],.mk-kpi-t [class^="mk-ic-"]{color:var(--c-ink,var(--
 .mk-ct-warn{margin:14px 0 0;padding:12px 16px;border-radius:12px;background:var(--mk-warn-soft);border-left:4px solid #D99A00;font-size:17px;line-height:1.6;color:var(--mk-ink)}
 .mk-ct-more{margin:16px 0 0;font-size:17px} .mk-ct-more a{font-weight:700}
 .mk-ct-jump{display:none;gap:10px;margin:0 0 14px}
-.mk-ct-jump a{flex:1;display:block;text-align:center;min-height:48px;padding:12px;border-radius:12px;font-size:18px;font-weight:700;text-decoration:none;border:2px solid}
+.mk-ct-jump a{flex:1;display:block;text-align:center;min-height:48px;padding:12px;border-radius:12px;font-size:18px;font-weight:700;text-decoration:none;border:2px solid var(--mk-deep);color:var(--mk-deep);background:#fff}
 .mk-ct-jump a.yes{color:var(--mk-cat-2-ink);border-color:var(--mk-cat-2);background:#fff}
 .mk-ct-jump a.no{color:var(--mk-brand-ink);border-color:var(--mk-brand);background:var(--mk-brand-soft)}
 .mk-ct-seg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
@@ -861,6 +868,7 @@ tr.mk-row [class^="mk-ic-"],.mk-kpi-t [class^="mk-ic-"]{color:var(--c-ink,var(--
   .mk-ct-grid{grid-template-columns:1fr 1fr!important;gap:10px}
   .mk-ct-head{font-size:13pt;padding:6px 12px;margin-bottom:0}
   .mk-ct-grp,.mk-ctx-grp{font-size:11pt;margin:8px 0 2px}
+  .mk-ct-sec{margin-top:8px;break-inside:auto} .mk-ct-sec+.mk-ct-sec{padding-top:6px;margin-top:8px} .mk-ct-sec-h{font-size:12pt;margin:0 0 4px}
   .mk-ct-col li{padding:2px 0;break-inside:avoid}
   .mk-ct-col li b,.mk-ctx-row>div:first-child b{font-size:10pt;line-height:1.3} .mk-ct-col li span,.mk-ctx-row>div:first-child span,.mk-ctx-c em{font-size:9pt;line-height:1.35;margin-top:0}
   .mk-ct-tag{font-size:8pt}
@@ -1037,20 +1045,22 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
   <div class="mk-ct" id="counts">
     <h2 class="mk-ct-h">甚麼要計、甚麼不用計？</h2>
     <p class="mk-ct-sub">橙色是要計的，綠色是不用計的。單身只計自己；已婚或同居要把兩人的加起來。</p>
-    <div class="mk-ct-jump mk-no-print"><a href="#ct-yes" class="yes">要計 ↓</a><a href="#ct-no" class="no">不用計 ↓</a></div>
-    <div class="mk-ct-grid">
-      <div class="mk-ct-col yes" id="ct-yes">
-        <div class="mk-ct-head"><i class="mk-ic-calculator" aria-hidden="true"></i>要計</div>
-        <h3 class="mk-ct-grp"><i class="mk-ic-building-bank" aria-hidden="true"></i>資產（加起來的總值）</h3>
-        <ul><li><b>銀行存款、現金</b><span>港幣、外幣、定期都計，放在家中的現金也計。</span></li><li><b>股票、基金、債券</b><span>按市值計。金條、金幣也要計。</span></li><li><b>不是自己住的樓、車位</b><span>收租的樓、鄉下祖屋、內地或海外的物業，按市值計。</span></li><li><b>強積金</b><span>已滿 65 歲、可以提取的部分。</span></li><li><b>沒有保障成份的保單</b><span>不包括人壽、醫療、危疾保障的保單，它的現金價值要計。</span></li><li><b>從保單拿回的錢</b><span>退保拿回的錢，或者提取出來的紅利、利息，存入銀行後就要計。</span></li><li><b>生意、借出的錢</b><span>公司或生意的權益、的士小巴牌照，借給別人未收回的錢。</span></li></ul>
-        <h3 class="mk-ct-grp"><i class="mk-ic-wallet" aria-hidden="true"></i>每月入息</h3>
-        <ul><li><b>工作收入</b><span>工資、兼職、自僱收入。</span></li><li><b>長俸、退休金</b><span>每月收到的金額。</span></li><li><b>租金</b><span>收租的樓、車位，每月淨租金（扣除差餉及地租）。</span></li><li><b>年金</b><span>每月派發的金額。</span></li></ul>
-      </div>
-      <div class="mk-ct-col no" id="ct-no">
-        <div class="mk-ct-head"><i class="mk-ic-circle-check" aria-hidden="true"></i>不用計</div>
-        <ul><li><b>自己住的樓（香港）</b><span>一個在香港自住的物業，連自用車位，樓的價值不用計。</span></li><li><b>保險的現金價值</b><span>有人壽、醫療、危疾保障的保單，現金價值不用計，留在保單內的紅利或利息也不用計。</span></li><li><b>已繳的年金保費</b><span>交了的保費不用計（但每月派發的年金要計入息）。</span></li><li><b>子女給的家用</b><span>子女、親友給的家用或零用錢不計入息（但儲起來的部分要計入資產）。</span></li><li><b>安老按揭的每月款項</b><span>安老按揭、保單逆按揭每月領取的錢不計入息（儲起來的要計）。</span></li><li><b>首飾、金牙</b><span>自己戴的金飾、玉器、金牙（金條、金幣要計）。</span></li><li><b>自用的骨灰龕位</b><span>將來自己用的骨灰龕位。</span></li><li><b>配偶未滿 65 歲的強積金</b><span>配偶未滿 65 歲時，他的強積金不用計。</span></li></ul>
+    <div class="mk-ct-jump mk-no-print"><a href="#ct-ast">資產 ↓</a><a href="#ct-inc">入息 ↓</a></div>
+    <div class="mk-ct-sec" id="ct-ast">
+      <h3 class="mk-ct-sec-h"><i class="mk-ic-building-bank" aria-hidden="true"></i>資產<small>加起來的總值</small></h3>
+      <div class="mk-ct-grid">
+        <div class="mk-ct-col yes"><div class="mk-ct-head"><i class="mk-ic-calculator" aria-hidden="true"></i>要計</div><ul><li><b>銀行存款、現金</b><span>港幣、外幣、定期都計，放在家中的現金也計。</span></li><li><b>股票、基金、債券</b><span>按市值計。金條、金幣也要計。</span></li><li><b>不是自己住的樓、車位</b><span>收租的樓、鄉下祖屋、內地或海外的物業，按市值計。</span></li><li><b>強積金</b><span>已滿 65 歲、可以提取的部分。</span></li><li><b>沒有保障成份的保單</b><span>不包括人壽、醫療、危疾保障的保單，它的現金價值要計。</span></li><li><b>從保單拿回的錢</b><span>退保拿回的錢，或者提取出來的紅利、利息，存入銀行後就要計。</span></li><li><b>生意、借出的錢</b><span>公司或生意的權益、的士小巴牌照，借給別人未收回的錢。</span></li></ul></div>
+        <div class="mk-ct-col no"><div class="mk-ct-head"><i class="mk-ic-circle-check" aria-hidden="true"></i>不用計</div><ul><li><b>自己住的樓（香港）</b><span>一個在香港自住的物業，連自用車位，樓的價值不用計。</span></li><li><b>保險的現金價值</b><span>有人壽、醫療、危疾保障的保單，現金價值不用計，留在保單內的紅利或利息也不用計。</span></li><li><b>已繳的年金保費</b><span>交了的保費不用計（但每月派發的年金要計入息）。</span></li><li><b>首飾、金牙</b><span>自己戴的金飾、玉器、金牙（金條、金幣要計）。</span></li><li><b>自用的骨灰龕位</b><span>將來自己用的骨灰龕位。</span></li><li><b>配偶未滿 65 歲的強積金</b><span>配偶未滿 65 歲時，他的強積金不用計。</span></li></ul></div>
       </div>
     </div>
+    <div class="mk-ct-sec" id="ct-inc">
+      <h3 class="mk-ct-sec-h"><i class="mk-ic-wallet" aria-hidden="true"></i>每月入息</h3>
+      <div class="mk-ct-grid">
+        <div class="mk-ct-col yes"><div class="mk-ct-head"><i class="mk-ic-calculator" aria-hidden="true"></i>要計</div><ul><li><b>工作收入</b><span>工資、兼職、自僱收入。</span></li><li><b>長俸、退休金</b><span>每月收到的金額。</span></li><li><b>租金</b><span>收租的樓、車位，每月淨租金（扣除差餉及地租）。</span></li><li><b>年金</b><span>每月派發的金額。</span></li></ul></div>
+        <div class="mk-ct-col no"><div class="mk-ct-head"><i class="mk-ic-circle-check" aria-hidden="true"></i>不用計</div><ul><li><b>子女給的家用</b><span>子女、親友給的家用或零用錢不計入息（但儲起來的部分要計入資產）。</span></li><li><b>安老按揭的每月款項</b><span>安老按揭、保單逆按揭每月領取的錢不計入息（儲起來的要計）。</span></li></ul></div>
+      </div>
+    </div>
+    
     <p class="mk-ct-more mk-no-print">想把要計的加起來，看看有沒有超出上限？<a href="#tools">用快速計算 →</a></p>
   </div>
 </div>
