@@ -879,6 +879,44 @@ tr.mk-row [class^="mk-ic-"],.mk-kpi-t [class^="mk-ic-"]{color:var(--c-ink,var(--
   .mk-cp{font-size:9pt;padding:0 6px;border-width:1px}
   .mk-ct-jump,.mk-ct-seg,.mk-ct-more{display:none!important}
 }
+/* ---- 指南數字點樣講（2026-12-22，公屋、長生津指南）：章節頭 .mk-chap、你的情況 .mk-you、完整表 .mk-full、倍數金額 .mk-x ---- */
+/* 章節頭：全闊淺色帶＋左邊章節色條＋大編號膠囊。用法：<div class="sec-head mk-chap"><div class="sec-no">01 資格</div><div><h2>…</h2><p class="mk-chap-q">…？</p><p>…</p></div></div>
+   顏色跟章節（--c／--c-ink／--c-soft，冇就用深青綠） */
+.mk-chap{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;gap:8px 20px!important;align-items:start;background:var(--c-soft,var(--mk-bg));border-left:8px solid var(--c,var(--mk-deep));border-radius:14px;padding:20px 24px;margin:0 0 28px!important}
+.mk-chap>.sec-no,.mk-chap .mk-chap-no{display:inline-block;margin:4px 0 0!important;padding:6px 14px!important;border:2px solid var(--c,var(--mk-deep))!important;border-radius:999px!important;background:#fff!important;color:var(--c-ink,var(--mk-deep))!important;font-size:16px!important;font-weight:900!important;letter-spacing:0!important;white-space:nowrap;line-height:1.3}
+.mk-chap h2{margin:0;color:var(--mk-deep);font-size:clamp(26px,3.2vw,34px);line-height:1.25}
+.mk-chap .mk-chap-q{margin:8px 0 0!important;font-size:18px!important;font-weight:700;color:var(--c-ink,var(--mk-deep))!important;max-width:none!important}
+.mk-chap p{color:var(--mk-ink)!important}
+@media (max-width:680px){.mk-chap{grid-template-columns:1fr!important;padding:16px 16px 16px 18px;border-left-width:6px}.mk-chap h2{font-size:24px}.mk-chap .mk-chap-q{font-size:17px!important}}
+@media print{.mk-chap{padding:6px 10px;margin:0 0 8px!important;border-left-width:4px}.mk-chap>.sec-no{font-size:9pt!important;padding:1px 8px!important}.mk-chap .mk-chap-q{font-size:10pt!important;margin-top:2px!important}}
+/* 你的情況：按頁頂揀咗嘅類別／人數，顯示「你」嘅數字；一定寫明係咩情況同「改情況」連結 */
+.mk-you{background:#fff;border:2px solid var(--mk-brand);border-radius:14px;padding:16px 20px;margin:0 0 16px}
+.mk-you-k{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:16px;color:var(--mk-ink);margin:0 0 10px}
+.mk-you-k b{color:var(--mk-brand-ink);font-size:17px}
+.mk-you-k a{font-size:15px;font-weight:700;margin-left:auto}
+.mk-you-v{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 16px}
+.mk-you-v>div{border-top:1px solid var(--mk-line);padding-top:8px}
+.mk-you-v span{display:block;font-size:15px;color:var(--mk-muted);line-height:1.4}
+.mk-you-v b{display:block;font-family:var(--mk-num,"Barlow","Noto Sans HK",system-ui,sans-serif);font-size:28px;line-height:1.2;color:var(--mk-deep)}
+.mk-you-v small{display:block;font-size:14px;color:var(--mk-muted);margin-top:2px}
+/* 頁頂揀情況嘅掣（冇現成揀法嘅指南用） */
+.mk-you-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 14px}
+.mk-you-pick>span{font-size:16px;font-weight:700;color:var(--mk-deep)}
+.mk-you-pick button{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--mk-line);background:#fff;color:var(--mk-ink);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.mk-you-pick button[aria-pressed="true"]{background:var(--mk-brand-ink);border-color:var(--mk-brand-ink);color:#fff}
+/* 完整表：預設摺埋；你嗰行亮起 */
+.mk-full{margin:12px 0 0}
+.mk-full>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--mk-deep);color:var(--mk-deep);font-size:16px;font-weight:700;cursor:pointer;list-style:none}
+.mk-full>summary::-webkit-details-marker{display:none}
+.mk-full>summary::after{content:"▾";font-size:14px}
+.mk-full[open]>summary::after{content:"▴"}
+.mk-full[open]>summary{margin-bottom:12px}
+tr.mk-you-row>td{background:var(--mk-brand-soft)!important;font-weight:700;color:var(--mk-ink)}
+tr.mk-you-row>td:first-child{box-shadow:inset 4px 0 0 var(--mk-brand)}
+.mk-you-tag{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:var(--mk-brand-ink);color:#fff;font-size:12px;font-weight:700;line-height:1.6;vertical-align:1px;white-space:nowrap}
+/* 倍數旁邊嘅金額 */
+.mk-x{display:inline-block;margin-left:4px;font-weight:700;color:var(--mk-brand-ink);white-space:nowrap}
+@media print{.mk-full::details-content{content-visibility:visible;display:block}.mk-full>summary,.mk-you-k a,.mk-you-pick{display:none!important}.mk-you{border-width:1px;padding:6px 10px}.mk-you-v b{font-size:14pt}}
 /* ---- 排版（2026 年 12 月）：唔好有孤字、數字同單位唔拆開（數字同單位嘅不換行空格由 snippets.html 第 10 段「排版」script 處理）---- */
 /* 標題、細標籤：摺行時兩行差唔多長，唔會得一隻字跌落去 */
 h1,h2,h3,h4,h5,figcaption,.mk-kpi-t,.mk-kpi-s,.mk-lead,.lead,.mk-balance{text-wrap:balance}
@@ -1067,7 +1105,7 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
 
 <!-- PERSONA -->
 <section class="no-print">
-  <div class="sec-head"><div class="sec-no">導讀</div><div><h2>按你的情況閱讀</h2><p>選擇最接近的情況，直接跳到相關部分。</p></div></div>
+  <div class="sec-head mk-chap"><div class="sec-no">導讀</div><div><h2>按你的情況閱讀</h2><p class="mk-chap-q">你現在是哪個階段？</p><p>選擇最接近的情況，直接跳到相關部分。</p></div></div>
   <div class="persona">
     <a class="pcard sa" href="#eligibility"><div class="stage">申請前</div><h3>快到 65 歲</h3><p>有甚麼條件、入息及資產上限是多少、自住樓計不計。</p><span class="go">申請資格 →</span></a>
     <a class="pcard sa" href="#counts"><div class="stage">申請前</div><h3>有積蓄、有保單</h3><p>存款、強積金、保險現金價值、年金怎樣計算。</p><span class="go">甚麼要計、甚麼不計 →</span></a>
@@ -1080,7 +1118,7 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
 
 <!-- JOURNEY -->
 <section id="journey" class="alt">
-  <div class="sec-head"><div class="sec-no">00 總覽</div><div><h2>由申請到持續領取的六個階段</h2><p>長生津屬入息及資產審查的津貼，獲批之後仍要遵守居港規定，並定期接受覆檢。</p></div></div>
+  <div class="sec-head mk-chap"><div class="sec-no">00 總覽</div><div><h2>由申請到持續領取的六個階段</h2><p class="mk-chap-q">由申請到領取，會經過哪些階段？</p><p>長生津屬入息及資產審查的津貼，獲批之後仍要遵守居港規定，並定期接受覆檢。</p></div></div>
   <div class="journey j6">
     <div class="jstep pa"><div class="jdot">1</div><h3>檢查資格</h3><p>65 歲、居港 7 年、申請前一年連續居港</p></div>
     <div class="jstep pa"><div class="jdot">2</div><h3>計算入息資產</h3><p>以填表當日計算，夫婦要合併</p></div>
@@ -1094,7 +1132,7 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
 
 <!-- ELIGIBILITY -->
 <section id="eligibility" class="ph c1">
-  <div class="sec-head"><div class="sec-no">01 資格</div><div><h2>申請資格</h2><p>以下條件須<span class="key">全部符合</span>；領取期間亦須繼續符合。</p></div></div>
+  <div class="sec-head mk-chap"><div class="sec-no">01 資格</div><div><h2>申請資格</h2><p class="mk-chap-q">我符合申請長生津的資格嗎？</p><p>以下條件須<span class="key">全部符合</span>；領取期間亦須繼續符合。</p></div></div>
   <div class="grid2">
     <div class="card">
       <h3>基本條件</h3>
@@ -1102,20 +1140,14 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
         <li>年滿 65 歲<span>可於 65 歲生日前一個月內遞表，以生日當日作申請日期。</span></li>
         <li>成為香港居民最少 7 年<span>非法入境者或以非定居身份來港人士（例如外地勞工、旅客）不符合資格。</span></li>
         <li>申請前一年連續在港居住<span>該年離港合共不超過 <b>90 日</b>仍當作連續居港；因病在外地接受治療超過 90 日，可提交證明由社署酌情處理。</span></li>
-        <li>入息及資產不超過限額<span>單身與夫婦適用不同限額，見限額卡。</span></li>
+        <li>入息及資產不超過限額<span>單身與夫婦適用不同限額，揀你的情況就會顯示你的上限。</span></li>
         <li>沒有同時領取綜援、生果金或傷殘津貼<span>正領取這些津貼的人可申請轉為長生津，但不能同時領取。</span></li>
         <li>不在羈留或服刑中</li>
       </ul>
     </div>
     <div class="stack">
-      <div class="limits">
-        <div class="lim"><div class="k">單身人士</div>
-          <div class="row"><span>每月入息</span><b>$10,900</b></div>
-          <div class="row"><span>資產總值</span><b>$415,000</b></div></div>
-        <div class="lim b"><div class="k">夫婦（已婚或同居）</div>
-          <div class="row"><span>每月入息</span><b>$16,680</b></div>
-          <div class="row"><span>資產總值</span><b>$630,000</b></div></div>
-      </div>
+      <div class="mk-you-pick" role="group" aria-label="你是單身還是夫婦"><span>你是：</span><button type="button" data-m="0" aria-pressed="true">單身人士</button><button type="button" data-m="1" aria-pressed="false">夫婦（已婚或同居）</button></div>
+      <div class="mk-you" id="you_lim" aria-live="polite"></div>
       <p class="tnote">2026 年 2 月 1 日起生效，香港、廣東計劃及福建計劃適用同一套限額。限額及津貼額一般每年 2 月按物價調整。</p>
       <div class="note"><span class="nt">單身還是夫婦限額？</span><p>未婚、分居、離婚或喪偶用單身限額，只申報自己。已婚，或同居而同時符合「同住一址、共用經濟資源、同意社署取得對方資料」三項，用夫婦限額，<mark>不論對方有沒有領取津貼，都要申報對方的入息及資產</mark>。</p></div>
     </div>
@@ -1126,7 +1158,7 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
 
 <!-- TYPES -->
 <section id="types" class="ph c2 alt">
-  <div class="sec-head"><div class="sec-no">02 類別</div><div><h2>申請類別</h2><p>長生津只有一個金額（2022 年起「普通」與「高額」已合併），按居住地分三種計劃，按婚姻狀況分兩套限額。</p></div></div>
+  <div class="sec-head mk-chap"><div class="sec-no">02 類別</div><div><h2>申請類別</h2><p class="mk-chap-q">單身和夫婦有甚麼不同？住內地也可以領嗎？</p><p>長生津只有一個金額（2022 年起「普通」與「高額」已合併），按居住地分三種計劃，按婚姻狀況分兩套限額。</p></div></div>
   <div class="grid3">
     <div class="card top tc-1">
       <span class="tag c-green">住在香港</span>
@@ -1178,7 +1210,7 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
 
 <!-- PROCESS -->
 <section id="process" class="ph c3">
-  <div class="sec-head"><div class="sec-no">03 流程</div><div><h2>申請流程</h2><p>所有申請手續須在香港辦理，社署收到申請後會安排會面。</p></div></div>
+  <div class="sec-head mk-chap"><div class="sec-no">03 流程</div><div><h2>申請流程</h2><p class="mk-chap-q">怎樣申請？要帶甚麼文件？</p><p>所有申請手續須在香港辦理，社署收到申請後會安排會面。</p></div></div>
   <div class="grid2">
     <ol class="steps">
       <li><h3>準備：計算入息及資產</h3><p>以<mark>填寫申請表當日</mark>計算；夫婦或同居要連同對方一起計。可先用本頁「快速計算」初步評估。</p><span class="meta">申請前</span></li>
@@ -1207,7 +1239,7 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
 
 <!-- DECLARE -->
 <section id="declare" class="ph c4 alt">
-  <div class="sec-head"><div class="sec-no">04 申報</div><div><h2>申報要求</h2><p>申請時如實申報入息及資產；領取期間有變要主動通知。以下按社署申請指引及常見問題整理。</p></div></div>
+  <div class="sec-head mk-chap"><div class="sec-no">04 申報</div><div><h2>申報要求</h2><p class="mk-chap-q">領取之後，甚麼事要通知社署？</p><p>申請時如實申報入息及資產；領取期間有變要主動通知。以下按社署申請指引及常見問題整理。</p></div></div>
   <div class="tbl-wrap">
     <table class="txt dec">
       <thead><tr><th>項目</th><th>怎樣計算或申報</th></tr></thead>
@@ -1241,7 +1273,7 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
 
 <!-- REVIEW -->
 <section id="review" class="ph c5">
-  <div class="sec-head"><div class="sec-no">05 審查</div><div><h2>獲批之後的定期審查</h2><p>社署由 2019 年起覆檢所有長生津個案，並持續與其他部門核對資料。</p></div></div>
+  <div class="sec-head mk-chap"><div class="sec-no">05 審查</div><div><h2>獲批之後的定期審查</h2><p class="mk-chap-q">獲批之後，社署會怎樣覆檢？</p><p>社署由 2019 年起覆檢所有長生津個案，並持續與其他部門核對資料。</p></div></div>
   <div class="rt">
     <div class="rt-row"><div class="when">持續進行<small>資料核對</small></div><div class="what"><h3>與政府部門及機構核對</h3><p>包括入境處、懲教署、土地註冊處、公司註冊處、醫管局、運輸署及香港年金公司等，亦可向銀行查詢。出入境紀錄會自動核對。</p></div></div>
     <div class="rt-row"><div class="when">每六年一次<small>定期覆檢</small></div><div class="what"><h3>社署寄信通知用哪種方式</h3><p>每個個案大約每六年覆檢一次。社署會寄出覆檢通知書，列明用以下其中<b>一種</b>方式：郵遞覆檢或全面覆檢。</p></div></div>
@@ -1261,7 +1293,7 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
 
 <!-- TOOLS -->
 <section id="tools" class="ph c6 alt">
-  <div class="sec-head"><div class="sec-no">06 計算</div><div><h2>快速初步評估</h2><p>輸入基本資料，即時看看是否大致符合資格及還有多少空間。只供參考，最終以社署審核為準。</p></div></div>
+  <div class="sec-head mk-chap"><div class="sec-no">06 計算</div><div><h2>快速初步評估</h2><p class="mk-chap-q">用自己的數字，計一計是否符合？</p><p>輸入基本資料，即時看看是否大致符合資格及還有多少空間。只供參考，最終以社署審核為準。</p></div></div>
   <div class="calc-card">
     <div class="form f3">
       <div class="field"><label for="c_age">申請人年齡</label><input id="c_age" type="number" inputmode="numeric" min="50" max="120" placeholder="例如 66"></div>
@@ -1295,7 +1327,7 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
 
 <!-- ADVICE -->
 <section id="advice">
-  <div class="sec-head"><div class="sec-no">07 建議</div><div><h2>申請前後的重點提醒</h2></div></div>
+  <div class="sec-head mk-chap"><div class="sec-no">07 建議</div><div><h2>申請前後的重點提醒</h2><p class="mk-chap-q">申請前後要特別留意甚麼？</p></div></div>
   <div class="grid2">
     <div class="card">
       <div class="tip" style="--tp:var(--mk-cat-1)"><b>先分清「入息」與「資產」</b><span>同一筆錢，每月收到時看入息，儲起來後看資產。年金每月派發計入息，但已繳的保費不計資產。</span></div>
@@ -1312,7 +1344,7 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
 
 <!-- FAQ -->
 <section id="faq" class="ph c7 alt">
-  <div class="sec-head"><div class="sec-no">08 問答</div><div><h2>常見問題</h2></div></div>
+  <div class="sec-head mk-chap"><div class="sec-no">08 問答</div><div><h2>常見問題</h2><p class="mk-chap-q">還有甚麼常見疑問？</p></div></div>
   <div class="faq">
   <details><summary><span class="ftag">資格</span>可以幾時開始申請？由幾時開始計錢？</summary><div class="ans"><p>最早可於 <b>65 歲生日前一個月內</b>遞表，社署以生日當日作申請日期。津貼由社署收到申請當日或符合資格當日起計，以較遲者為準，<mark>不會追溯到申請之前</mark>，所以符合資格就應盡早申請。</p></div></details>
   <details><summary><span class="ftag">資格</span>長生津同生果金有甚麼分別？可以兩樣都領取嗎？</summary><div class="ans"><p>長生津 65 歲起申請，每月 $4,345，要審查入息及資產；生果金 70 歲起申請，每月 $1,675，不用審查。<span class="key">兩者只能領取其一</span>，正領生果金而符合長生津資格的，可申請轉為長生津。</p></div></details>
@@ -1337,7 +1369,7 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
 
 <!-- CONTACT -->
 <section id="contact">
-  <div class="sec-head"><div class="sec-no">09 查詢</div><div><h2>官方查詢渠道</h2></div></div>
+  <div class="sec-head mk-chap"><div class="sec-no">09 查詢</div><div><h2>官方查詢渠道</h2><p class="mk-chap-q">想問清楚，可以找誰？</p></div></div>
   <div class="contact">
     <div><div class="k">社會福利署熱線</div><div class="v">2343 2255</div><p class="sub" style="margin:4px 0 0">一般查詢，24 小時</p></div>
     <div><div class="k">廣東及福建計劃查詢</div><div class="v">3105 3266</div><p class="sub" style="margin:4px 0 0">社署上水辦事處</p></div>
@@ -1392,6 +1424,21 @@ document.querySelectorAll('.mk-print-date').forEach(function(e){e.textContent=d.
 const RATE = 4345;          // 長生津每月金額
 const OAA = 1675;           // 生果金每月金額
 const LIM = { 0: { inc: 10900, ast: 415000, name: "單身" }, 1: { inc: 16680, ast: 630000, name: "夫婦" } };
+/* 「你的情況」：單身／夫婦揀一次，限額同快速計算一齊跟（標準「指南數字點樣講」） */
+function youRender(m){
+  m = m ? 1 : 0;
+  document.querySelectorAll(".mk-you-pick button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.m === m)));
+  const L = LIM[m], O = LIM[1 - m], fm = n => "$" + n.toLocaleString("en-US");
+  document.getElementById("you_lim").innerHTML = `<div class="mk-you-k">按你揀的情況：<b>${m ? "夫婦（已婚或同居）" : "單身人士"}</b></div><div class="mk-you-v">
+    <div><span>${m ? "兩人合計每月入息上限" : "每月入息上限"}</span><b>${fm(L.inc)}</b></div>
+    <div><span>${m ? "兩人合計資產上限（加起來的總值）" : "資產上限（加起來的總值）"}</span><b>${fm(L.ast)}</b></div></div>
+    <p style="margin:10px 0 0;font-size:15px;color:var(--mk-muted)">另一類（${m ? "單身人士" : "夫婦"}）：每月入息 ${fm(O.inc)}、資產 ${fm(O.ast)}，不適用於你。</p>`;
+  const sel = document.getElementById("c_mar"); if (sel && sel.value !== String(m)) { sel.value = String(m); sel.dispatchEvent(new Event("change", { bubbles: true })); }
+}
+document.querySelectorAll(".mk-you-pick button").forEach(b => b.addEventListener("click", () => youRender(+b.dataset.m)));
+document.getElementById("c_mar").addEventListener("change", e => { if (document.querySelector('.mk-you-pick button[aria-pressed="true"]').dataset.m !== e.target.value) youRender(+e.target.value); });
+youRender(+document.getElementById("c_mar").value);
+
 
 const $ = s => document.querySelector(s);
 const f = n => "$" + Math.round(n).toLocaleString("en-US");
