@@ -913,6 +913,48 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
   .cnt-note{font-size:9pt}
 }
 @media (max-width:420px){.stat,.stat+.stat{padding-left:16px;padding-right:16px}.stat .v{font-size:23px}} /* 手機：長數字（例如 $2,590,000）唔好撐出卡片 */
+/* ===== 頁頂「要計／不用計」一覽（2026 年 12 月長者試用後）===== */
+.ct{margin:28px 0 4px;background:#fff;border:1px solid var(--mk-line);border-radius:18px;padding:24px}
+.ct-h{font-size:26px;line-height:1.3;margin:0 0 6px;color:var(--mk-deep)}
+.ct-sub{font-size:18px;line-height:1.6;color:var(--mk-ink);margin:0 0 16px}
+.ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.ct-col{border-radius:14px;padding:0 20px 14px;border:2px solid}
+.ct-col.yes{border-color:var(--mk-cat-2);background:#fff}
+.ct-col.no{border-color:var(--mk-brand);background:var(--mk-brand-soft)}
+.ct-head{display:flex;align-items:center;gap:10px;margin:0 -20px 4px;padding:12px 20px;font-size:24px;font-weight:900;color:#fff;border-radius:11px 11px 0 0}
+.yes .ct-head{background:var(--mk-cat-2-ink)} .no .ct-head{background:var(--mk-brand-ink)}
+.ct-head i{font-size:24px}
+.ct-grp{display:flex;align-items:center;gap:8px;font-size:19px;margin:16px 0 4px;color:var(--mk-cat-2-ink)}
+.ct-col ul{list-style:none;margin:0;padding:0}
+.ct-col li{padding:10px 0;border-top:1px solid var(--mk-line)}
+.ct-col.no li{border-top-color:#CDEBDA}
+.ct-col li:first-child{border-top:0}
+.ct-col li b{display:block;font-size:19px;line-height:1.4;color:var(--mk-ink)}
+.ct-col li span{display:block;font-size:17px;line-height:1.6;color:var(--mk-ink);margin-top:2px}
+.ct-more{margin:16px 0 0;font-size:17px} .ct-more a{font-weight:700}
+.counts-jump{font-size:17px;margin:20px 0 0}
+.ct-jump{display:none;gap:10px;margin:0 0 14px}
+.ct-jump a{flex:1;display:block;text-align:center;min-height:48px;padding:12px;border-radius:12px;font-size:18px;font-weight:700;text-decoration:none;border:2px solid}
+.ct-jump a.yes{color:var(--mk-cat-2-ink);border-color:var(--mk-cat-2);background:#fff}
+.ct-jump a.no{color:var(--mk-brand-ink);border-color:var(--mk-brand);background:var(--mk-brand-soft)}
+@media (max-width:860px){.ct-jump{display:flex}}
+@media (max-width:860px){.ct-grid{grid-template-columns:1fr}}
+@media (max-width:680px){
+  .ct{padding:18px 14px;margin-top:22px}
+  .ct-h{font-size:23px} .ct-sub{font-size:17px}
+  .ct-col{padding:0 14px 10px} .ct-head{margin:0 -14px 4px;padding:12px 14px;font-size:22px}
+  .ct-col li b{font-size:18px} .ct-col li span{font-size:16px}
+}
+@media print{
+  .ct{border:0;padding:0;margin:10px 0 0;break-before:page}
+  .ct-h{font-size:15pt} .ct-sub{font-size:10pt;margin-bottom:8px}
+  .ct-grid{grid-template-columns:1fr 1fr!important;gap:10px}
+  .ct-head{font-size:13pt;padding:6px 12px}
+  .ct-grp{font-size:11pt;margin:8px 0 2px}
+  .ct-col li{padding:2px 0;break-inside:avoid}
+  .ct-col li b{font-size:10pt;line-height:1.3} .ct-col li span{font-size:9pt;line-height:1.35;margin-top:0}
+  .ct-head{margin-bottom:0}
+}
 </style>
 </head>
 <body>
@@ -951,9 +993,29 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
 
   <div class="stats">
     <div class="stat"><div class="k">每月津貼</div><div class="v">$4,345</div><div class="n">每名合資格長者・2026 年 2 月起</div></div>
-    <div class="stat"><div class="k">單身資產上限</div><div class="v">$415,000</div><div class="n">每月入息上限 $10,900</div></div>
-    <div class="stat"><div class="k">夫婦資產上限</div><div class="v">$630,000</div><div class="n">每月入息上限 $16,680（二人合計）</div></div>
+    <div class="stat"><div class="k">單身：資產不超過</div><div class="v">$415,000</div><div class="n">每月入息不超過 $10,900</div></div>
+    <div class="stat"><div class="k">夫婦：資產不超過</div><div class="v">$630,000</div><div class="n">每月入息不超過 $16,680（二人合計）</div></div>
     <div class="stat"><div class="k">申請年齡</div><div class="v">65<small> 歲</small></div><div class="n">可於生日前一個月內提早申請</div></div>
+  </div>
+
+  <div class="ct" id="counts">
+    <h2 class="ct-h">甚麼要計、甚麼不用計？</h2>
+    <p class="ct-sub">橙色是要計的，綠色是不用計的。單身只計自己；已婚或同居要把兩人的加起來。</p>
+    <div class="ct-jump mk-no-print"><a href="#ct-yes" class="yes">要計 ↓</a><a href="#ct-no" class="no">不用計 ↓</a></div>
+    <div class="ct-grid">
+      <div class="ct-col yes" id="ct-yes">
+        <div class="ct-head"><i class="mk-ic-calculator" aria-hidden="true"></i>要計</div>
+        <h3 class="ct-grp"><i class="mk-ic-building-bank" aria-hidden="true"></i>資產（加起來的總值）</h3>
+        <ul><li><b>銀行存款、現金</b><span>港幣、外幣、定期都計，放在家中的現金也計。</span></li><li><b>股票、基金、債券</b><span>按市值計。金條、金幣也要計。</span></li><li><b>不是自己住的樓、車位</b><span>收租的樓、鄉下祖屋、內地或海外的物業，按市值計。</span></li><li><b>強積金</b><span>已滿 65 歲、可以提取的部分。</span></li><li><b>沒有保障成份的保單</b><span>不包括人壽、醫療、危疾保障的保單，它的現金價值要計。</span></li><li><b>從保單拿回的錢</b><span>退保拿回的錢，或者提取出來的紅利、利息，存入銀行後就要計。</span></li><li><b>生意、借出的錢</b><span>公司或生意的權益、的士小巴牌照，借給別人未收回的錢。</span></li></ul>
+        <h3 class="ct-grp"><i class="mk-ic-wallet" aria-hidden="true"></i>每月入息</h3>
+        <ul><li><b>工作收入</b><span>工資、兼職、自僱收入。</span></li><li><b>長俸、退休金</b><span>每月收到的金額。</span></li><li><b>租金</b><span>收租的樓、車位，每月淨租金（扣除差餉及地租）。</span></li><li><b>年金</b><span>每月派發的金額。</span></li></ul>
+      </div>
+      <div class="ct-col no" id="ct-no">
+        <div class="ct-head"><i class="mk-ic-circle-check" aria-hidden="true"></i>不用計</div>
+        <ul><li><b>自己住的樓（香港）</b><span>一個在香港自住的物業，連自用車位，樓的價值不用計。</span></li><li><b>保險的現金價值</b><span>有人壽、醫療、危疾保障的保單，現金價值不用計，留在保單內的紅利或利息也不用計。</span></li><li><b>已繳的年金保費</b><span>交了的保費不用計（但每月派發的年金要計入息）。</span></li><li><b>子女給的家用</b><span>子女、親友給的家用或零用錢不計入息（但儲起來的部分要計入資產）。</span></li><li><b>安老按揭的每月款項</b><span>安老按揭、保單逆按揭每月領取的錢不計入息（儲起來的要計）。</span></li><li><b>首飾、金牙</b><span>自己戴的金飾、玉器、金牙（金條、金幣要計）。</span></li><li><b>自用的骨灰龕位</b><span>將來自己用的骨灰龕位。</span></li><li><b>配偶未滿 65 歲的強積金</b><span>配偶未滿 65 歲時，他的強積金不用計。</span></li></ul>
+      </div>
+    </div>
+    <p class="ct-more mk-no-print">想把要計的加起來，看看有沒有超出上限？<a href="#tools">用快速計算 →</a></p>
   </div>
 </div>
 
@@ -1013,45 +1075,7 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
     </div>
   </div>
 
-  <h3 class="block" id="counts">甚麼要計、甚麼不計</h3>
-  <div class="grid2 counts">
-    <div class="card top tc-1 cnt">
-      <h3 class="cnt-h">入息<small>每月</small></h3>
-      <div class="cnt-yes"><div class="cnt-k"><span class="cnt-i">✓</span>要計<span class="cnt-of">入息</span></div>
-        <ul class="dots">
-          <li>工資、薪金、佣金、花紅（包括兼職、自僱、執紙皮等收入）</li>
-          <li>長俸、退休金、長期服務金</li>
-          <li>淨租金收入（扣除差餉及地租）</li>
-          <li>年金計劃的固定派發（包括香港年金計劃）；按季、半年或每年派發的，平均攤分到每月</li>
-        </ul></div>
-      <div class="cnt-no"><div class="cnt-k"><span class="cnt-i">✕</span>不計<span class="cnt-of">入息</span></div>
-        <ul class="dots">
-          <li>子女、親友給的家用或零用錢</li>
-          <li>安老按揭（樓按）及保單逆按揭每月領取的款項</li>
-        </ul>
-        <p class="cnt-note">這些錢儲起來的部分，會變成資產。</p></div>
-    </div>
-    <div class="card top tc-2 cnt">
-      <h3 class="cnt-h">資產</h3>
-      <div class="cnt-yes"><div class="cnt-k"><span class="cnt-i">✓</span>要計<span class="cnt-of">資產</span></div>
-        <ul class="dots">
-          <li>現金（包括放在家中或保險箱的）、銀行存款，港幣、外幣都計</li>
-          <li>股票、債券、基金等投資，以及金條、金幣</li>
-          <li>非自住的物業、土地及車位（香港、澳門、內地或海外都計，包括鄉下祖屋）</li>
-          <li>公司或生意的權益；的士、小巴等營業車輛及牌照</li>
-          <li>可提取的強積金等退休權益（以最近周年結算計）</li>
-          <li>沒有人壽、醫療、危疾等保險成份的保單</li>
-        </ul></div>
-      <div class="cnt-no"><div class="cnt-k"><span class="cnt-i">✕</span>不計（豁免）<span class="cnt-of">資產</span></div>
-        <ul class="dots">
-          <li>一個香港自住物業及自用車位</li>
-          <li><mark>保險計劃的現金價值</mark>，包括留在保單內的紅利或利息（保單須有人壽、醫療、危疾等保險成份）</li>
-          <li>已繳的年金保費</li>
-          <li>自用的未來骨灰龕位</li>
-          <li>首飾及金牙</li>
-        </ul></div>
-    </div>
-  </div>
+  <p class="counts-jump mk-no-print">甚麼要計、甚麼不計，請看頁頂的<a href="#counts">「要計」與「不用計」一覽</a>。</p>
 </section>
 
 <!-- TYPES -->
