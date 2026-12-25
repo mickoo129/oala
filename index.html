@@ -327,8 +327,10 @@ footer b{color:#fff} footer a{color:#9be3bf} footer .src p{color:#fff!important}
 footer .mk-copy{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#e6f4ec;font-size:13.5px}
 .brand .logo{width:24px;height:24px;flex:none;display:block}
 /* emphasis */
-.key{color:var(--alert);font-weight:600}
-mark{background:linear-gradient(transparent 52%,#ffe17a 52%);color:var(--mk-ink);padding:0 1px;border-radius:2px}
+/* 標準「資訊頁一眼睇到重點」（2026-12-25）：唔用螢光筆；紅色只喺提示框入面，內文重點只係加粗 */
+.key{color:inherit;font-weight:700}
+.note.alert .key,.note.warn .key{color:var(--alert)}
+mark{background:none;color:inherit;font-weight:700;padding:0}
 
 /* structured result */
 .result .mk-kpis{margin:14px 0 8px}.mk-kpi-v.txt{font-family:inherit;font-size:20px;line-height:1.3}
@@ -1450,7 +1452,7 @@ const RATE = 4345;          // 長生津每月金額
   const keys = Object.keys(L), diff = keys.filter(k => new Set(P.map(p => p.rows[k])).size > 1);
   const $ = s => document.querySelector(s), m = "$" + RATE.toLocaleString("en-US");
   $("#ans_types").innerHTML = `<div class="big">${m}<small>每月，三種計劃一樣</small></div>
-    <p class="say">住香港、廣東或福建，<em>金額和入息資產限額都一樣</em>；分別只在住在哪裡、去哪裡申請。<small>「普通」與「高額」長生津已於 2022 年合併，只有一個金額。</small></p>
+    <p class="say">住香港、廣東或福建，<em>金額和入息資產限額都一樣</em>；分別只在住在哪裡、去哪裡申請。<small>單身只計自己的入息和資產；夫婦要兩人合併計，用夫婦限額（見下面「夫婦及同居人士」）。「普通」與「高額」已於 2022 年合併，只有一個金額。</small></p>
     <ul class="mk-same"><li>每月金額：<b>${m}</b>（全部一樣）</li><li>入息及資產限額：<b>同香港一樣</b></li></ul>`;
   $("#paths_types").innerHTML = P.map(p => `<article class="mk-path mk-cat-${p.cat}"><h3>${p.name}<small>${p.who}</small></h3>
     <div class="p-hero">${p.hero}<small>${p.heroS}</small></div>
