@@ -917,6 +917,38 @@ tr.mk-you-row>td:first-child{box-shadow:inset 4px 0 0 var(--mk-brand)}
 /* 倍數旁邊嘅金額 */
 .mk-x{display:inline-block;margin-left:4px;font-weight:700;color:var(--mk-brand-ink);white-space:nowrap}
 @media print{.mk-full::details-content{content-visibility:visible;display:block}.mk-full>summary,.mk-you-k a,.mk-you-pick{display:none!important}.mk-you{border-width:1px;padding:6px 10px}.mk-you-v b{font-size:14pt}}
+/* ---- 資訊頁一眼睇到重點（2026-12-25，長篇指南）：答案卡 .mk-ans、並排卡 .mk-paths > .mk-path、相同標籤 .mk-same ---- */
+.mk-ans{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:start;background:#fff;border:2px solid var(--mk-brand);border-radius:18px;padding:20px 24px;margin:0 0 22px}
+.mk-ans>.k{grid-column:1/-1;font-size:15px;color:var(--mk-muted)}
+.mk-ans>.k b{color:var(--mk-brand-ink)}
+.mk-ans>.k a{margin-left:10px}
+.mk-ans>.big{font-family:var(--mk-num,"Barlow","Noto Sans HK",sans-serif);font-size:clamp(40px,6vw,60px);font-weight:700;line-height:1;color:var(--mk-deep);font-variant-numeric:tabular-nums}
+.mk-ans>.big small{display:block;font-family:var(--mk-sans,"Noto Sans HK",sans-serif);font-size:15px;font-weight:700;color:var(--mk-muted);margin-top:6px}
+.mk-ans>.say{font-size:clamp(19px,2.2vw,23px);font-weight:700;color:var(--mk-ink);line-height:1.45;margin:2px 0 0}
+.mk-ans>.say em{font-style:normal;color:var(--mk-brand-ink)}
+.mk-ans>.say small{display:block;font-size:15px;font-weight:500;color:var(--mk-muted);margin-top:6px}
+.mk-ans.nobig{grid-template-columns:1fr}
+.mk-same{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;padding:0;list-style:none}
+.mk-same li{font-size:15px;background:var(--mk-bg);border:1px solid var(--mk-line);border-radius:999px;padding:4px 12px}
+.mk-paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:10px}
+.mk-path{--p:var(--mk-brand);--p-ink:var(--mk-brand-ink);background:#fff;border:1px solid var(--mk-line);border-top:6px solid var(--p);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.mk-path.mk-cat-1,.mk-path.mk-cat-2,.mk-path.mk-cat-3,.mk-path.mk-cat-4,.mk-path.mk-cat-5,.mk-path.mk-cat-6,.mk-path.mk-cat-7,.mk-path.mk-cat-8{--p:var(--c);--p-ink:var(--c-ink)}
+.mk-path>.tag{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--mk-brand-ink);color:#fff}
+.mk-path h3{font-size:21px;color:var(--mk-deep);margin:0}
+.mk-path h3 small{display:block;font-size:14px;font-weight:500;color:var(--mk-muted)}
+.mk-path .p-hero{font-family:var(--mk-num,"Barlow","Noto Sans HK",sans-serif);font-size:30px;font-weight:700;color:var(--p-ink);line-height:1.15}
+.mk-path .p-hero small{display:block;font-family:var(--mk-sans,"Noto Sans HK",sans-serif);font-size:14px;color:var(--mk-muted);font-weight:500;margin-top:2px}
+.mk-path dl{margin:0;display:grid;gap:8px}
+.mk-path dl>div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--mk-line);padding-top:8px;font-size:16px}
+.mk-path dt{color:var(--mk-muted)}
+.mk-path dd{margin:0;font-weight:700;text-align:right}
+.mk-path dl>div.diff{background:var(--mk-warn-soft);border-top-color:transparent;border-radius:8px;padding:6px 10px;margin:0 -10px}
+.mk-path dl>div.diff dt::after{content:"不同";margin-left:6px;font-size:12px;font-weight:700;color:var(--mk-warn);border:1px solid currentColor;border-radius:999px;padding:0 6px}
+.mk-paths-note{font-size:15px;color:var(--mk-muted);margin:0 0 18px}
+.mk-paths-note b{background:var(--mk-warn-soft);color:var(--mk-warn);padding:0 6px;border-radius:6px}
+@media (max-width:680px){.mk-ans{grid-template-columns:1fr}}
+@media print{.mk-ans,.mk-path{break-inside:avoid}.mk-ans{border-width:1.5pt}}
+
 /* ---- 排版（2026 年 12 月）：唔好有孤字、數字同單位唔拆開（數字同單位嘅不換行空格由 snippets.html 第 10 段「排版」script 處理）---- */
 /* 標題、細標籤：摺行時兩行差唔多長，唔會得一隻字跌落去 */
 h1,h2,h3,h4,h5,figcaption,.mk-kpi-t,.mk-kpi-s,.mk-lead,.lead,.mk-balance{text-wrap:balance}
@@ -1159,32 +1191,16 @@ table.cmp th:first-child,table.cmp td:first-child{text-align:left}
 <!-- TYPES -->
 <section id="types" class="ph c2 alt">
   <div class="sec-head mk-chap"><div class="sec-no">02 類別</div><div><h2>申請類別</h2><p class="mk-chap-q">單身和夫婦有甚麼不同？住內地也可以領嗎？</p><p>長生津只有一個金額（2022 年起「普通」與「高額」已合併），按居住地分三種計劃，按婚姻狀況分兩套限額。</p></div></div>
-  <div class="grid3">
-    <div class="card top tc-1">
-      <span class="tag c-green">住在香港</span>
-      <h3 style="margin-top:10px">長者生活津貼</h3>
-      <p>一般申請，由居住地區的社會保障辦事處處理。</p>
-      <p class="sub">領取期間每個「付款年度」（由開始符合資格當日起計的每 12 個月）須在港住最少 60 日。</p>
-    </div>
-    <div class="card top tc-2">
-      <span class="tag c-blue">移居廣東</span>
-      <h3 style="margin-top:10px">廣東計劃</h3>
-      <p>在廣東省居住的長者照樣領取，金額、限額與香港相同。</p>
-      <p class="sub">每個付款年度須在廣東住最少 60 日；由社署上水辦事處處理。</p>
-    </div>
-    <div class="card top tc-3">
-      <span class="tag c-purple">移居福建</span>
-      <h3 style="margin-top:10px">福建計劃</h3>
-      <p>安排與廣東計劃相同，適用於在福建省居住的長者。</p>
-      <p class="sub">2026 年 7 月起，可選擇直接存入廣東或福建的中國銀行、工商銀行港幣戶口。</p>
-    </div>
-  </div>
+  <div class="mk-ans" id="ans_types"></div>
+  <div class="mk-paths" id="paths_types"></div>
+  <p class="mk-paths-note" id="paths_types_note"></p>
 
   <h3 class="block">夫婦及同居人士</h3>
   <div class="grid2">
     <div class="card">
       <h3>兩人合併審查</h3>
-      <p>夫婦的入息及資產<b>合併</b>與夫婦限額比較。只要合計超標，<span class="key">兩人都不能領取</span>；合計不超標，兩人只要各自年滿 65 歲並符合其他條件，<mark>可各自領取 $4,345</mark>，即一家合共每月 $8,690。</p>
+      <p>夫婦的入息及資產<b>合併</b>與夫婦限額比較。合計不超標，兩人只要各自年滿 65 歲並符合其他條件，可各自領取 $4,345，即一家合共每月 $8,690。</p>
+      <div class="note warn"><p>合計超標，兩人都不能領取。</p></div>
       <p class="sub">配偶未滿 65 歲也要申報；其強積金權益及強制性供款可獲豁免計算。</p>
     </div>
     <div class="card">
@@ -1422,6 +1438,25 @@ document.querySelectorAll('.mk-print-date').forEach(function(e){e.textContent=d.
 <script>
 /* ===== 2026 年 2 月 1 日起生效（社署公布）===== */
 const RATE = 4345;          // 長生津每月金額
+
+/* 02 類別：答案卡＋並排卡（標準「資訊頁一眼睇到重點」），只列三種計劃的分別 */
+(function(){
+  const P = [
+    { name:"長者生活津貼", who:"住在香港", hero:"一般申請", heroS:"大部分長者", cat:1, rows:{ live:"香港", stay:"在港最少 60 日", office:"居住地區的社會保障辦事處" } },
+    { name:"廣東計劃", who:"移居廣東", hero:"照樣領取", heroS:"住在廣東省", cat:2, rows:{ live:"廣東省", stay:"在廣東最少 60 日", office:"社署上水辦事處" } },
+    { name:"福建計劃", who:"移居福建", hero:"照樣領取", heroS:"住在福建省；安排與廣東計劃相同", cat:3, rows:{ live:"福建省", stay:"在福建最少 60 日", office:"安排與廣東計劃相同" } }
+  ];
+  const L = { live:"住在哪裡", stay:"每年要住滿", office:"由哪裡處理" };
+  const keys = Object.keys(L), diff = keys.filter(k => new Set(P.map(p => p.rows[k])).size > 1);
+  const $ = s => document.querySelector(s), m = "$" + RATE.toLocaleString("en-US");
+  $("#ans_types").innerHTML = `<div class="big">${m}<small>每月，三種計劃一樣</small></div>
+    <p class="say">住香港、廣東或福建，<em>金額和入息資產限額都一樣</em>；分別只在住在哪裡、去哪裡申請。<small>「普通」與「高額」長生津已於 2022 年合併，只有一個金額。</small></p>
+    <ul class="mk-same"><li>每月金額：<b>${m}</b>（全部一樣）</li><li>入息及資產限額：<b>同香港一樣</b></li></ul>`;
+  $("#paths_types").innerHTML = P.map(p => `<article class="mk-path mk-cat-${p.cat}"><h3>${p.name}<small>${p.who}</small></h3>
+    <div class="p-hero">${p.hero}<small>${p.heroS}</small></div>
+    <dl>${diff.map(k => `<div class="diff"><dt>${L[k]}</dt><dd>${p.rows[k]}</dd></div>`).join("")}</dl></article>`).join("");
+  $("#paths_types_note").innerHTML = `卡上只列出三種計劃<b>不同</b>的地方。「每年」指每個付款年度（由開始符合資格當日起計的每 12 個月）。2026 年 7 月起，廣東及福建計劃可選擇直接存入當地中國銀行、工商銀行港幣戶口。`;
+})();
 const OAA = 1675;           // 生果金每月金額
 const LIM = { 0: { inc: 10900, ast: 415000, name: "單身" }, 1: { inc: 16680, ast: 630000, name: "夫婦" } };
 /* 「你的情況」：單身／夫婦揀一次，限額同快速計算一齊跟（標準「指南數字點樣講」） */
